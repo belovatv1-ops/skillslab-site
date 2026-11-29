@@ -18,8 +18,9 @@ for folder, (code, fname) in LANGS.items():
         if p.startswith('<style'):
             out.append(p.replace('url(img/', 'url(../img/').replace('url("img/', 'url("../img/')); continue
         if p.startswith('<script'):
-            p = re.sub(r"'([^'\n]*)'", lambda m: "'" + tr.get(m.group(1), m.group(1)) + "'", p)
-            p = re.sub(r'"([^"\n]*)"', lambda m: '"' + tr.get(m.group(1), m.group(1)) + '"', p)
+            t_br = lambda t: '<br>'.join(tr.get(x, x) for x in t.split('<br>'))
+            p = re.sub(r"'([^'\n]*)'", lambda m: "'" + t_br(m.group(1)) + "'", p)
+            p = re.sub(r'"([^"\n]*)"', lambda m: '"' + t_br(m.group(1)) + '"', p)
             out.append(p); continue
         p = re.sub(r'(>\s*)([^<>]*?)(\s*<)', sub_text, p)
         p = re.sub(r'((?:alt|placeholder|aria-label|title|content|value)=")([^"]*)(")', sub_text, p)
@@ -34,7 +35,7 @@ for folder, (code, fname) in LANGS.items():
     # проверка: остались ли непереведённые русские фразы
     body = re.sub(r'<style[^>]*>.*?</style>', '', html, flags=re.S)
     left = [t.strip() for t in re.findall(r'>([^<]+)<', body) if t.strip() in tr]
-    left += [t for t in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', body) for t in t if t in tr and t not in tr.values()]
+    left += [x for g in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', body) for t in g for x in t.split('<br>') if x in tr and x not in tr.values()]
     left = [t for t in left if tr.get(t) != t]
     if left:
         ok = False; print(folder, 'не переведено:', sorted(set(left)))
