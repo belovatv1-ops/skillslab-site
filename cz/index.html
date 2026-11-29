@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="ru" href="/">
+<link rel="alternate" hreflang="uk" href="/ua/">
+<link rel="alternate" hreflang="cs" href="/cz/">
+<title>Skills LAB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Skills LAB: čeština od nuly a příprava z matematiky, fyziky, chemie a biologie k přijímačkám na české vysoké školy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&family=Onest:wght@400;500;600&display=swap">
+<style>
+/* Layout: «тихая природа». Светлая шапка во всю ширину, крупная лёгкая типографика, бенто-карточки. Палитра: облачный белый, песок, шалфей, мох. Единственный акцент: приглушённая глина, только в мелочах (рукописная линия, точки, активное меню). */
+:root {
+  --bg: #f1efe9;
+  --surface: #fbfaf7;
+  --ink: #242a22;
+  --muted: #687161;
+  --line: #e1ded4;
+  --sage: #8b9a7c;
+  --sage-soft: #e4e9dd;
+  --sand: #ebe4d6;
+  --moss: #3c4936;
+  --moss-2: #55644c;
+  --on-moss: #f1f2ea;
+  --on-moss-muted: #c6cfbb;
+  --clay: #ff6a13;
+  --clay-soft: #ffe7d6;
+  --clay-ink: #a0522d;
+  --font-head: "Geologica", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
+  --r-xl: 26px;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --wrap: 1200px;
+  --shadow: 0 1px 2px rgba(60, 73, 54, 0.05), 0 14px 32px -18px rgba(60, 73, 54, 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a15; --surface: #1f241d; --ink: #ecefe6; --muted: #a9b2a0; --line: #2e3529;
+    --sage: #9fb08f; --sage-soft: #263022; --sand: #2a2822; --moss: #2c3727; --moss-2: #3b4834;
+    --on-moss: #eef1e7; --on-moss-muted: #b9c4ad; --clay: #ff8636; --clay-soft: #40261a; --clay-ink: #ffb58a;
+    --shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.7); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a15; --surface: #1f241d; --ink: #ecefe6; --muted: #a9b2a0; --line: #2e3529;
+  --sage: #9fb08f; --sage-soft: #263022; --sand: #2a2822; --moss: #2c3727; --moss-2: #3b4834;
+  --on-moss: #eef1e7; --on-moss-muted: #b9c4ad; --clay: #ff8636; --clay-soft: #40261a; --clay-ink: #ffb58a;
+  --shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.7); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.wrap {
+  max-width: var(--wrap); margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: -0.03em; font-weight: 500; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); }
+h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: var(--moss-2); }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; border-radius: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 500; color: var(--muted); justify-self: start; }
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 56ch; }
+section { padding-block: clamp(64px, 9vw, 112px); }
+.section-head { display: grid; gap: 16px; margin-bottom: 44px; max-width: 760px; }
+.todo { font-size: 0.72rem; font-weight: 600; color: #a0522d; background: #fbeadf; padding: 2px 8px; border-radius: 6px; justify-self: start; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 500 0.98rem var(--font-body); text-decoration: none; cursor: pointer;
+  padding: 14px 22px; border-radius: 12px; border: 0;
+  background: var(--moss); color: var(--on-moss); transition: background .25s, transform .25s, box-shadow .25s;
+}
+.btn:hover { background: var(--moss-2); transform: translateY(-1px); box-shadow: 0 10px 22px -12px var(--moss); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.btn.light { background: var(--on-moss); color: var(--moss); }
+.btn.light:hover { background: #fff; }
+.btn.veil { background: rgba(255,255,255,0.1); color: var(--on-moss); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22); }
+.btn.veil:hover { background: rgba(255,255,255,0.18); }
+.btn .arr { transition: transform .25s; }
+.btn:hover .arr { transform: translateX(4px); }
+
+/* Header: full-width light bar */
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.header .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--font-head); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.02em; flex: none; }
+.logo-mark { width: 34px; height: 34px; border-radius: 50% 50% 50% 12px; background: var(--moss); color: var(--on-moss); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; position: relative; }
+.logo-mark::after { content: ""; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+.menu { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.menu a { position: relative; display: inline-block; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 8px 12px; transition: color .25s; }
+.menu a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1.5px; background: var(--clay); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.menu a:hover { color: var(--clay); }
+.menu a:hover::after { transform: scaleX(1); }
+.lang { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); flex: none; }
+.lang a { text-decoration: none; display: inline-block;  font: 500 0.78rem var(--font-body); color: var(--muted); background: transparent; border: 0; padding: 5px 9px; border-radius: 8px; cursor: pointer; }
+.lang a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.header-actions { display: flex; gap: 8px; align-items: center; flex: none; }
+.header-actions .btn { padding: 10px 16px; font-size: 0.9rem; }
+.login { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .25s, color .25s; }
+.login:hover { color: var(--clay); box-shadow: inset 0 0 0 1px var(--clay); }
+.burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--bg); cursor: pointer; place-items: center; }
+.burger span { display: block; width: 18px; height: 1.5px; background: var(--ink); position: relative; transition: transform .3s; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 18px; height: 1.5px; background: var(--ink); transition: transform .3s, top .3s; }
+.burger span::before { top: -6px; } .burger span::after { top: 6px; }
+.header.open .burger span { background: transparent; }
+.header.open .burger span::before { top: 0; transform: rotate(45deg); }
+.header.open .burger span::after { top: 0; transform: rotate(-45deg); }
+.mobile-panel { display: none; }
+@media (max-width: 1080px) { .lang { display: none; } }
+.mobile-panel .lang-m { display: flex; justify-self: start; margin-top: 8px; }
+.mobile-panel .lang-m a { border-bottom: 0; padding: 5px 12px; font-size: 0.85rem; }
+@media (max-width: 960px) {
+  .menu, .login { display: none; }
+  .header .wrap { justify-content: space-between; gap: 12px; }
+  .burger { display: grid; }
+  .header.open .mobile-panel { display: grid; gap: 4px; padding: 8px max(16px, env(safe-area-inset-left, 0px)) 18px; border-top: 1px solid var(--line); background: var(--surface); }
+  .mobile-panel a { color: var(--ink); text-decoration: none; padding: 12px 4px; font-weight: 500; border-bottom: 1px solid var(--line); }
+  .mobile-panel .login-m { color: var(--clay); border-bottom: 0; }
+}
+@media (max-width: 420px) { .header-actions .btn { padding: 10px 12px; font-size: 0.85rem; } }
+
+/* Hero */
+.hero { padding-block: 24px 0; }
+.hero-art { border-radius: var(--r-xl); overflow: hidden; height: clamp(240px, 36vw, 440px); background: var(--sage-soft); }
+.hero-art svg { display: block; width: 100%; height: 100%; }
+.fl-a { animation: floaty 6s ease-in-out infinite; }
+.fl-b { animation: floaty 7s ease-in-out -3s infinite; }
+.fl-c { animation: floaty 8s ease-in-out -1.5s infinite; }
+@keyframes floaty { 50% { transform: translateY(-9px); } }
+.hero-card { position: relative; z-index: 1; margin: calc(-1 * clamp(60px, 9vw, 120px)) clamp(0px, 5vw, 96px) 0; background: var(--surface); border-radius: 24px; padding: clamp(24px, 4vw, 52px); box-shadow: var(--shadow); display: grid; gap: 22px; }
+.hero-card-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pill { font-size: 0.85rem; font-weight: 500; color: var(--clay); border: 1.5px solid var(--clay); padding: 5px 14px; border-radius: 999px; }
+.hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; max-width: 18ch; }
+.hero-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 0.92rem; }
+.meta span { display: inline-flex; align-items: center; gap: 8px; }
+.meta svg { width: 18px; height: 18px; stroke: var(--moss-2); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 600px) { .hero-art { height: 270px; } .hero-card { margin: -44px 8px 0; } .hero-cta, .hero-cta .btn { width: 100%; } }
+.scribble { position: relative; white-space: nowrap; color: var(--clay); }
+.scribble svg { position: absolute; left: -2%; bottom: -0.12em; width: 104%; height: 0.32em; overflow: visible; }
+.scribble path { fill: none; stroke: var(--sage); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.4s .4s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.hero-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
+.hero-side { display: grid; gap: 6px; justify-items: end; text-align: right; color: var(--muted); font-size: 0.92rem; padding-bottom: 10px; }
+.open-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: #a0522d; background: #fbeadf; padding: 5px 12px; border-radius: 8px; }
+.open-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--clay); box-shadow: 0 0 0 0 rgba(255,106,19,.55); animation: ping 2.4s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(255,106,19,0); } 100% { box-shadow: 0 0 0 0 rgba(255,106,19,0); } }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.card { border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); padding: 28px; position: relative; overflow: hidden; min-width: 0; }
+.intro { grid-column: span 4; display: grid; gap: 22px; align-content: space-between; }
+.intro .actions { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 0.82rem; padding: 5px 11px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+.photo { grid-column: span 4; grid-row: span 2; padding: 0; border: 0; min-height: 460px; background: var(--sand); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.photo .float { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(12px); color: var(--ink); }
+.float .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--moss); color: var(--on-moss); display: grid; place-items: center; font-family: var(--font-head); font-weight: 600; font-size: 0.85rem; flex: none; }
+.float b { display: block; font-family: var(--font-head); font-weight: 500; }
+.float span { font-size: 0.82rem; color: var(--muted); }
+.stats { grid-column: span 4; grid-row: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stat { display: grid; gap: 6px; align-content: end; padding: 22px; min-height: 150px; }
+.stat b { font-family: var(--font-head); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+.stat span { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+.stat.sage { background: var(--sage-soft); border-color: transparent; }
+.stat.sand { background: var(--sand); border-color: transparent; }
+.stat.moss { background: var(--moss); border-color: transparent; color: var(--on-moss); }
+.stat.moss span { color: var(--on-moss-muted); }
+.intro-2 { grid-column: span 4; background: var(--moss); color: var(--on-moss); border: 0; display: grid; gap: 10px; align-content: end; }
+.intro-2 p { color: var(--on-moss-muted); font-size: 0.95rem; }
+.intro-2 b { font-family: var(--font-head); font-weight: 400; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+@media (max-width: 1000px) {
+  .intro, .stats, .intro-2 { grid-column: span 6; }
+  .photo { grid-column: span 6; }
+  .hero-head { grid-template-columns: minmax(0, 1fr); }
+  .hero-side { justify-items: start; text-align: left; padding: 0; }
+}
+@media (max-width: 680px) {
+  .intro, .stats, .intro-2, .photo { grid-column: span 12; grid-row: auto; }
+  .photo { min-height: 0; aspect-ratio: 4 / 4.4; }
+}
+
+/* Marquee */
+.marquee { margin-top: 14px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; gap: 20px; padding: 16px 0 16px 24px; overflow: hidden; }
+.marquee .lbl { flex: none; font-size: 0.85rem; color: var(--muted); }
+.track-wrap { overflow: hidden; flex: 1; min-width: 0; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.track { display: flex; gap: 32px; width: max-content; animation: slide 44s linear infinite; }
+.track span { font-family: var(--font-head); font-weight: 400; font-size: 1.05rem; white-space: nowrap; color: var(--ink); }
+.track span::before { content: "·"; color: var(--clay); margin-right: 32px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .marquee .lbl { display: none; } .marquee { padding-left: 0; } }
+
+/* Route */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.step { display: grid; gap: 12px; align-content: start; padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); min-width: 0; transition: transform .3s, box-shadow .3s; }
+.step:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.step .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.step .n { font-family: var(--font-head); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--sage); letter-spacing: -0.05em; }
+.step .when { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+.step p { color: var(--muted); font-size: 0.96rem; }
+.step .lvl { font-size: 0.78rem; font-weight: 500; color: var(--moss-2); background: var(--sage-soft); padding: 3px 10px; border-radius: 999px; justify-self: start; }
+.step.last { background: var(--moss); color: var(--on-moss); border-color: transparent; }
+.step.last p, .step.last .when { color: var(--on-moss-muted); }
+.step.last .n { color: var(--clay); }
+.step.last .lvl { background: rgba(255,255,255,0.12); color: var(--on-moss); }
+.note-line { margin-top: 18px; color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Subjects */
+.subj { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.subj .card { display: grid; gap: 12px; align-content: start; }
+.subj .sym { font-family: var(--font-head); font-weight: 300; font-size: 2.8rem; line-height: 1; letter-spacing: -0.05em; color: var(--moss-2); }
+.subj .card p { color: var(--muted); font-size: 0.95rem; }
+.subj .for { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+.subj .card:nth-child(3), .subj .card:nth-child(5) { background: var(--sage-soft); border-color: transparent; }
+.subj .card:nth-child(3) .for, .subj .card:nth-child(5) .for { border-color: color-mix(in srgb, var(--sage) 35%, transparent); }
+.subj .cz { grid-column: span 2; grid-row: span 2; background: var(--moss); color: var(--on-moss); border: 0; padding: clamp(28px, 4vw, 40px); align-content: space-between; }
+.subj .cz .sym { color: var(--on-moss); font-size: clamp(4.5rem, 10vw, 8rem); }
+.subj .cz .sym i { font-style: normal; color: var(--clay); }
+.subj .cz p { color: var(--on-moss-muted); font-size: 1.02rem; }
+.subj .cz .for { border-color: rgba(255,255,255,0.16); color: var(--on-moss); }
+.levels { display: flex; gap: 6px; flex-wrap: wrap; }
+.levels span { font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+@media (max-width: 900px) { .subj { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .subj { grid-template-columns: minmax(0, 1fr); } .subj .cz { grid-column: auto; grid-row: auto; } }
+
+/* Matcher */
+.matcher { border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); padding: clamp(20px, 3vw, 32px); display: grid; gap: 26px; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 16px; background: var(--bg); justify-self: start; max-width: 100%; }
+.seg button { font: 500 0.93rem var(--font-body); color: var(--muted); background: transparent; border: 0; padding: 10px 16px; border-radius: 12px; cursor: pointer; transition: color .2s; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.dir-result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: center; }
+.dir-tiles { display: flex; gap: 10px; flex-wrap: wrap; max-width: 260px; }
+.dir-tiles .t { width: 78px; height: 78px; border-radius: 20px; background: var(--sage-soft); color: var(--moss-2); display: grid; place-items: center; align-content: center; }
+.dir-tiles .t b { font-family: var(--font-head); font-weight: 400; font-size: 1.55rem; line-height: 1; }
+.dir-tiles .t span { font-size: 0.62rem; color: var(--muted); }
+.dir-tiles .t.cz { background: var(--moss); color: var(--on-moss); }
+.dir-tiles .t.cz span { color: var(--on-moss-muted); }
+.dir-text { display: grid; gap: 12px; justify-items: start; }
+.dir-text p { color: var(--muted); max-width: 60ch; }
+.dir-text .prog { color: var(--ink); }
+.dir-text .prog b { font-weight: 600; box-shadow: inset 0 -0.4em 0 var(--clay-soft); }
+@media (max-width: 680px) { .dir-result { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+/* Team */
+.team { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.team-intro { grid-column: span 5; display: grid; gap: 18px; align-content: start; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.num { display: grid; gap: 4px; padding: 22px; border-radius: var(--r-lg); background: var(--sand); }
+.num b { font-family: var(--font-head); font-size: 2.4rem; font-weight: 300; line-height: 1; }
+.num span { color: var(--muted); font-size: 0.9rem; }
+.people { grid-column: span 7; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.person { display: grid; gap: 10px; align-content: start; padding: 0; }
+.person .ph { aspect-ratio: 1; background: var(--sage-soft); display: grid; place-items: center; font-family: var(--font-head); font-weight: 300; font-size: 2.2rem; color: var(--moss-2); }
+.person .info { padding: 0 18px 18px; display: grid; gap: 4px; }
+.person p { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 980px) { .team-intro, .people { grid-column: span 12; } }
+@media (max-width: 560px) { .people { grid-template-columns: minmax(0, 1fr); } .person .ph { aspect-ratio: 16 / 9; } }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 16px; padding: 30px; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.96rem; }
+.plan li { display: flex; gap: 10px; }
+.plan li::before { content: "—"; color: var(--sage); }
+.plan dl { margin: 0; display: grid; gap: 6px; font-size: 0.9rem; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); }
+.plan dl div { display: flex; justify-content: space-between; gap: 12px; }
+.plan dt { color: var(--muted); }
+.plan dd { margin: 0; font-weight: 500; text-align: right; }
+.price { font-family: var(--font-head); font-size: 2.2rem; font-weight: 400; letter-spacing: -0.04em; margin-top: auto; }
+.price small { font-family: var(--font-body); font-size: 0.9rem; color: var(--muted); letter-spacing: 0; }
+.plan .btn { width: 100%; }
+.plan.pro { background: var(--moss); color: var(--on-moss); border: 0; }
+.plan.pro ul, .plan.pro dt, .plan.pro small { color: var(--on-moss-muted); }
+.plan.pro li::before { color: var(--clay); }
+.plan.pro dl { background: rgba(255,255,255,0.07); }
+.badge { align-self: flex-start; font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--clay); color: #fff; }
+.terms { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.terms .card { padding: 20px 22px; display: grid; gap: 4px; background: var(--sand); border-color: transparent; border-radius: var(--r-lg); }
+.terms b { font-family: var(--font-head); font-weight: 500; }
+.terms span { color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .terms { grid-template-columns: minmax(0, 1fr); } }
+
+/* Parents */
+.parents { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.parents-copy { grid-column: span 7; display: grid; gap: 18px; align-content: start; padding: clamp(28px, 4vw, 44px); }
+.points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.points div { padding: 18px; border-radius: var(--r-md); background: var(--bg); display: grid; gap: 4px; }
+.points b { font-family: var(--font-head); font-weight: 500; }
+.points span { font-size: 0.9rem; color: var(--muted); }
+.report-card { grid-column: span 5; background: var(--sage-soft); border-color: transparent; display: grid; place-items: center; padding: clamp(24px, 4vw, 40px); }
+.report { width: 100%; max-width: 360px; background: var(--surface); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+.report-head { display: flex; justify-content: space-between; align-items: center; }
+.report-head b { font-family: var(--font-head); font-weight: 500; }
+.report-head span { font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+.bar { display: grid; gap: 6px; font-size: 0.87rem; }
+.bar div { display: flex; justify-content: space-between; }
+.bar i { display: block; height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+.bar i::after { content: ""; display: block; height: 100%; width: var(--v); border-radius: 999px; background: var(--sage); }
+.bar.top i::after { background: var(--moss); }
+.comment { font-size: 0.87rem; color: var(--muted); padding: 12px 14px; border-radius: 14px; background: var(--clay-soft); }
+.comment b { display: block; color: var(--ink); font-size: 0.8rem; }
+@media (max-width: 980px) { .parents-copy, .report-card { grid-column: span 12; } }
+@media (max-width: 560px) { .points { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reviews */
+.reviews { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.reviews .pic { grid-column: span 5; padding: 0; min-height: 380px; border: 0; }
+.reviews .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rev-list { grid-column: span 7; display: grid; gap: 14px; }
+.rev { display: grid; gap: 10px; }
+.rev .q { font-family: var(--font-head); font-size: 2.6rem; line-height: .6; color: var(--clay); height: 20px; }
+.rev p { color: var(--muted); }
+.rev .who { font-weight: 500; color: var(--ink); font-size: 0.93rem; }
+@media (max-width: 900px) { .reviews .pic, .rev-list { grid-column: span 12; } .reviews .pic { min-height: 0; aspect-ratio: 16 / 10; } }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.faq-side { grid-column: span 4; display: grid; gap: 16px; position: sticky; top: 100px; }
+.faq { grid-column: span 8; display: grid; gap: 10px; }
+.faq details { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); padding: 0 24px; transition: border-color .25s; }
+.faq details[open] { border-color: var(--sage); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); color: var(--moss-2); display: grid; place-items: center; font-size: 1.2rem; transition: transform .3s, background .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--clay-soft); color: var(--clay); }
+.faq details p { padding-bottom: 20px; color: var(--muted); max-width: 64ch; }
+@media (max-width: 900px) { .faq-side, .faq { grid-column: span 12; } .faq-side { position: static; } }
+
+/* Apply */
+.apply { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.apply-copy { grid-column: span 6; background: var(--moss); color: var(--on-moss); border: 0; padding: clamp(28px, 4vw, 48px); display: grid; gap: 20px; align-content: start; }
+.apply-copy .tag { color: var(--on-moss-muted); }
+.apply-copy .lead { color: var(--on-moss-muted); }
+.consult { display: flex; gap: 16px; align-items: center; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.07); }
+.consult img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; object-position: 50% 15%; flex: none; }
+.consult b { display: block; font-family: var(--font-head); font-weight: 500; }
+.consult span { font-size: 0.88rem; color: var(--on-moss-muted); }
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.contacts small { display: block; font-size: 0.75rem; color: var(--on-moss-muted); }
+.messengers { display: flex; flex-wrap: wrap; gap: 10px; }
+.form-card { grid-column: span 6; padding: clamp(24px, 4vw, 44px); }
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: 0.92rem; }
+input, select { font: 400 1rem var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid transparent; border-radius: 12px; padding: 13px 16px; width: 100%; transition: border-color .2s, background .2s; }
+input:focus, select:focus { outline: none; border-color: var(--sage); background: var(--surface); }
+.channels { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+.channels legend { font-weight: 500; font-size: 0.92rem; margin-bottom: 6px; padding: 0; }
+.channels input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.channels label { display: inline-flex; padding: 9px 15px; border-radius: 10px; background: var(--bg); cursor: pointer; font-size: 0.9rem; font-weight: 500; }
+.channels input:checked + label { background: var(--moss); color: var(--on-moss); }
+.channels input:focus-visible + label { outline: 2px solid var(--clay); outline-offset: 2px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.consent input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--moss); padding: 0; }
+form .btn { width: 100%; }
+.form-done { display: grid; gap: 8px; text-align: center; padding: 36px 0; justify-items: center; }
+.form-done .ok { width: 60px; height: 60px; border-radius: 50%; background: var(--sage-soft); color: var(--moss); display: grid; place-items: center; font-size: 1.5rem; }
+.form-done strong { font-family: var(--font-head); font-weight: 500; font-size: 1.4rem; }
+.small { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 900px) { .apply-copy, .form-card { grid-column: span 12; } }
+@media (max-width: 480px) { .contacts { grid-template-columns: minmax(0, 1fr); } }
+
+footer { padding-block: 40px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.9rem; padding-top: 24px; border-top: 1px solid var(--line); }
+.privacy { margin-top: 16px; }
+.privacy summary { cursor: pointer; color: var(--moss-2); font-size: 0.9rem; }
+.privacy div { display: grid; gap: 8px; margin-top: 12px; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .scribble path { stroke-dashoffset: 0; }
+  .track { flex-wrap: wrap; width: auto; }
+}
+</style>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">SL</span>Skills LAB</a>
+    <ul class="menu">
+      <li><a href="#route">Jak se dostat na VŠ</a></li>
+      <li><a href="#subjects">Předměty</a></li>
+      <li><a href="#plans">Ceny</a></li>
+      <li><a href="#parents">Pro rodiče</a></li>
+      <li><a href="#reviews">Reference</a></li>
+      <li><a href="#faq">Otázky</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Jazyk webu">
+      <a href="/" hreflang="ru">RU</a>
+      <a href="/ua/" hreflang="uk">UA</a>
+      <a href="/cz/" hreflang="cs" aria-current="page">CZ</a>
+    </div>
+    <div class="header-actions">
+      <a class="login" href="#top" title="Přihlášení do výukové platformy (brzy)">Přihlásit</a>
+      <a class="btn" href="#apply">Zkušební lekce</a>
+      <button class="burger" type="button" aria-label="Otevřít menu" aria-expanded="false" id="burger"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-panel" aria-label="Menu">
+    <a href="#route">Jak se dostat na VŠ</a>
+    <a href="#subjects">Předměty</a>
+    <a href="#plans">Ceny</a>
+    <a href="#parents">Pro rodiče</a>
+    <a href="#reviews">Reference</a>
+    <a href="#faq">Otázky</a>
+    <a class="login-m" href="#top">Přihlásit se do studentského účtu</a>
+    <div class="lang lang-m" role="group" aria-label="Jazyk webu">
+      <a href="/" hreflang="ru">RU</a>
+      <a href="/ua/" hreflang="uk">UA</a>
+      <a href="/cz/" hreflang="cs" aria-current="page">CZ</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice">
+          <rect width="1200" height="480" fill="var(--sage-soft)"/>
+          <path d="M820 50 C 960 -10, 1150 50, 1160 180 C 1170 310, 1040 370, 910 340 C 780 310, 690 110, 820 50 Z" fill="var(--sage)" opacity=".3"/>
+          <path d="M70 300 C 50 190, 160 110, 270 140 C 380 170, 400 300, 310 365 C 220 430, 90 410, 70 300 Z" fill="var(--sand)"/>
+          <g fill="var(--sage)" opacity=".55">
+            <rect x="930" y="250" width="40" height="140"/><polygon points="930,250 950,180 970,250"/>
+            <rect x="982" y="285" width="62" height="105"/><polygon points="982,285 1013,232 1044,285"/>
+            <rect x="1056" y="215" width="28" height="175"/><polygon points="1056,215 1070,140 1084,215"/><circle cx="1070" cy="134" r="5"/>
+            <rect x="1096" y="300" width="74" height="90"/><polygon points="1096,300 1133,262 1170,300"/>
+          </g>
+          <g stroke="var(--surface)" stroke-width="3" stroke-linecap="round" opacity=".9">
+            <path d="M1100 70 v40 M1080 90 h40 M1086 76 l28 28 M1114 76 l-28 28"/>
+            <path d="M120 400 h18 M129 391 v18"/>
+          </g>
+          <path d="M880 205 H 990" stroke="var(--ink)" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" opacity=".5"/>
+          <path d="M360 90 H 430" stroke="var(--ink)" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" opacity=".5"/>
+
+          <g transform="translate(110 50)"><g class="fl-c">
+            <circle cx="42" cy="44" r="34" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M32 50 C 32 30, 52 30, 52 50 M42 50 V 64" fill="none" stroke="var(--clay)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="28" y="76" width="28" height="20" rx="5" fill="var(--ink)"/>
+            <path d="M-6 20 l-16 -8 M-10 46 h-18 M90 18 l16 -8 M96 46 h18" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          </g></g>
+
+          <g transform="translate(318 96) rotate(10)">
+            <rect x="0" y="0" width="28" height="240" rx="3" fill="var(--clay)"/>
+            <polygon points="0,0 14,-38 28,0" fill="var(--sand)"/><polygon points="9,-24 14,-38 19,-24" fill="var(--ink)"/>
+          </g>
+          <g transform="translate(366 128) rotate(20)">
+            <rect x="0" y="0" width="24" height="220" rx="3" fill="var(--moss-2)"/>
+            <polygon points="0,0 12,-34 24,0" fill="var(--sand)"/><polygon points="8,-22 12,-34 16,-22" fill="var(--ink)"/>
+          </g>
+
+          <g transform="translate(170 248)">
+            <rect x="0" y="92" width="226" height="42" rx="7" fill="var(--moss-2)"/>
+            <rect x="196" y="98" width="22" height="30" rx="3" fill="var(--surface)" opacity=".85"/>
+            <text x="20" y="120" font-family="Geologica, sans-serif" font-size="17" fill="var(--on-moss)">Biologie</text>
+            <rect x="16" y="50" width="204" height="42" rx="7" fill="var(--clay)"/>
+            <rect x="190" y="56" width="22" height="30" rx="3" fill="var(--surface)" opacity=".85"/>
+            <text x="34" y="78" font-family="Geologica, sans-serif" font-size="17" fill="#ffffff">Chemie</text>
+            <rect x="-6" y="8" width="214" height="42" rx="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="14" y="36" font-family="Geologica, sans-serif" font-size="17" fill="var(--ink)">Matematika</text>
+            <g transform="translate(58 -46)">
+              <rect x="25" y="28" width="52" height="28" rx="5" fill="var(--ink)"/>
+              <polygon points="51,0 114,22 51,44 -12,22" fill="var(--ink)"/>
+              <path d="M51 22 L 100 34 V 62" fill="none" stroke="var(--clay)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="100" cy="66" r="6" fill="var(--clay)"/>
+            </g>
+          </g>
+
+          <g transform="translate(450 96)"><g class="fl-a">
+            <rect width="410" height="280" rx="20" fill="var(--moss)"/>
+            <circle cx="28" cy="25" r="6" fill="var(--on-moss)" opacity=".7"/><circle cx="48" cy="25" r="6" fill="var(--on-moss)" opacity=".7"/><circle cx="68" cy="25" r="6" fill="var(--on-moss)" opacity=".7"/>
+            <path d="M104 18 l-7 7 l7 7 M118 18 l7 7 l-7 7" fill="none" stroke="var(--on-moss)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+            <rect x="150" y="16" width="170" height="18" rx="9" fill="var(--on-moss)" opacity=".15"/>
+            <rect x="16" y="48" width="378" height="216" rx="12" fill="var(--surface)"/>
+            <text x="42" y="104" font-family="Geologica, sans-serif" font-size="40" font-weight="600" fill="var(--ink)">Čeština</text>
+            <rect x="42" y="122" width="44" height="26" rx="13" fill="var(--clay-soft)"/><text x="53" y="140" font-family="Onest, sans-serif" font-size="14" font-weight="600" fill="var(--clay)">A1</text>
+            <rect x="94" y="122" width="44" height="26" rx="13" fill="var(--clay-soft)"/><text x="105" y="140" font-family="Onest, sans-serif" font-size="14" font-weight="600" fill="var(--clay)">A2</text>
+            <rect x="146" y="122" width="44" height="26" rx="13" fill="var(--clay-soft)"/><text x="157" y="140" font-family="Onest, sans-serif" font-size="14" font-weight="600" fill="var(--clay)">B1</text>
+            <rect x="198" y="122" width="44" height="26" rx="13" fill="var(--clay)"/><text x="209" y="140" font-family="Onest, sans-serif" font-size="14" font-weight="600" fill="#ffffff">B2</text>
+            <rect x="42" y="172" width="220" height="11" rx="5.5" fill="var(--sage-soft)"/>
+            <rect x="42" y="194" width="170" height="11" rx="5.5" fill="var(--sage-soft)"/>
+            <rect x="42" y="216" width="250" height="11" rx="5.5" fill="var(--sage-soft)"/>
+            <rect x="42" y="238" width="250" height="8" rx="4" fill="var(--sage-soft)"/><rect x="42" y="238" width="190" height="8" rx="4" fill="var(--moss-2)"/>
+            <circle cx="330" cy="104" r="32" fill="var(--sage-soft)"/>
+            <path d="M315 104 l11 11 l20 -22" fill="none" stroke="var(--moss)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g></g>
+
+          <g transform="translate(800 52)"><g class="fl-b">
+            <path d="M0 22 a22 22 0 0 1 22 -22 h104 a22 22 0 0 1 22 22 v24 a22 22 0 0 1 -22 22 h-74 l-22 20 v-20 h-8 a22 22 0 0 1 -22 -22 z" fill="var(--clay)"/>
+            <text x="74" y="45" text-anchor="middle" font-family="Geologica, sans-serif" font-size="27" font-weight="600" fill="#ffffff">Ahoj!</text>
+          </g></g>
+
+          <g transform="translate(880 236)"><g class="fl-c">
+            <path d="M28 0 h30 v44 l36 72 a10 10 0 0 1 -9 15 h-84 a10 10 0 0 1 -9 -15 l36 -72 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M12 98 h62 l11 22 a6 6 0 0 1 -5 9 h-74 a6 6 0 0 1 -5 -9 z" fill="var(--clay-soft)"/>
+            <circle cx="36" cy="110" r="5" fill="var(--clay)"/><circle cx="54" cy="116" r="3.5" fill="var(--clay)"/><circle cx="46" cy="84" r="4" fill="var(--sage)"/>
+            <rect x="22" y="-8" width="42" height="10" rx="4" fill="var(--ink)"/>
+          </g></g>
+        </svg>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span class="pill">Přijímačky na české VŠ</span>
+          <span class="open-badge">Probíhá nábor na nový školní rok</span>
+        </div>
+        <h1>Studuj na českých vysokých školách <span class="scribble">zdarma<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 L 297 12"/></svg></span></h1>
+        <div class="hero-foot">
+          <div class="meta">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Online</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Čeština · Ma · Fy · Ch · Bi</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Konzultace a kariérní poradenství zdarma</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn" href="#apply">Konzultace zdarma <span class="arr">→</span></a>
+            <a class="btn ghost" href="#route">Jak to funguje</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Vysoké školy, na které připravujeme">
+        <span class="lbl">Připravujeme na přijímačky na</span>
+        <div class="track-wrap">
+          <div class="track">
+            <span>Univerzita Karlova</span><span>ČVUT v Praze</span><span>VŠCHT Praha</span><span>Masarykova univerzita</span><span>VŠE v Praze</span><span>Univerzita Palackého</span><span>VUT v Brně</span><span>ČZU v Praze</span>
+            <span aria-hidden="true">Univerzita Karlova</span><span aria-hidden="true">ČVUT v Praze</span><span aria-hidden="true">VŠCHT Praha</span><span aria-hidden="true">Masarykova univerzita</span><span aria-hidden="true">VŠE v Praze</span><span aria-hidden="true">Univerzita Palackého</span><span aria-hidden="true">VUT v Brně</span><span aria-hidden="true">ČZU v Praze</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Cesta</span>
+        <h2>Šest kroků od první lekce k zápisu</h2>
+        <p class="lead">Vždy víte, v jaké fázi jste a co vás čeká dál.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="head"><span class="n">00</span><span class="when">Týden 0</span></div><h3>Konzultace</h3><p>Zjistíme úroveň, cíl a fakultu. Upřímně řekneme, co se dá stihnout, a sestavíme plán.</p><span class="lvl">Zdarma · online</span></article>
+        <article class="step"><div class="head"><span class="n">01</span><span class="when">Měsíce 1–3</span></div><h3>Čeština od nuly</h3><p>Abeceda, výslovnost, základy gramatiky. Mluvit začnete už v prvních týdnech.</p><span class="lvl">A1–A2</span></article>
+        <article class="step"><div class="head"><span class="n">02</span><span class="when">Měsíce 4–9</span></div><h3>Jazyk pro studium</h3><p>Akademická slovní zásoba, porozumění přednáškám, příprava na certifikát B2.</p><span class="lvl">B1–B2</span></article>
+        <article class="step"><div class="head"><span class="n">03</span><span class="when">Od 4. měsíce</span></div><h3>Předměty v češtině</h3><p>Odborné předměty podle požadavků přijímaček, souběžně s jazykem.</p><span class="lvl">Ma · Fy · Ch · Bi</span></article>
+        <article class="step"><div class="head"><span class="n">04</span><span class="when">Zima – jaro</span></div><h3>Dokumenty a nostrifikace</h3><p>Pomůžeme vybrat školy, podat přihlášku a včas nostrifikovat maturitu.</p><span class="lvl">Dokumenty</span></article>
+        <article class="step last"><div class="head"><span class="n">05</span><span class="when">Jaro – léto</span></div><h3>Přijímací zkoušky</h3><p>Zkušební testy ve formátu školy, rozbor chyb a podpora až do zápisu.</p><span class="lvl">Přijímačky</span></article>
+      </div>
+      <p class="note-line">Termíny jsou orientační a závisí na vstupní úrovni a fakultě. <span class="todo">ověřte termíny</span></p>
+    </div>
+  </section>
+
+  <section id="subjects" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Předměty</span>
+        <h2>Vše, co se objeví u přijímaček</h2>
+        <p class="lead">Předměty závisí na fakultě. Na konzultaci sestavíme plán přímo pro vás.</p>
+      </div>
+      <div class="subj">
+        <article class="card cz">
+          <div style="display: grid; gap: 14px;">
+            <span class="sym">Č<i>j</i></span>
+            <h3 style="font-size: 1.5rem;">Čeština od nuly do B2</h3>
+            <p>Konverzace, gramatika, psaní a čtení odborných textů. Připravíme vás na jazykovou zkoušku, kterou škola vyžaduje.</p>
+          </div>
+          <div style="display: grid; gap: 14px;">
+            <div class="levels"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+            <p class="for">Pro všechny, kdo se hlásí na programy v češtině</p>
+          </div>
+        </article>
+        <article class="card"><span class="sym">Ma</span><h3>Matematika</h3><p>Algebra, funkce, geometrie, základy analýzy. Úlohy ze skutečných přijímaček.</p><p class="for">Technické a ekonomické obory</p></article>
+        <article class="card"><span class="sym">Fy</span><h3>Fyzika</h3><p>Mechanika, elektřina, optika. Česká terminologie a formát úloh.</p><p class="for">Technické a lékařské obory</p></article>
+        <article class="card"><span class="sym">Ch</span><h3>Chemie</h3><p>Obecná, anorganická a organická chemie, výpočtové úlohy.</p><p class="for">Medicína, farmacie, chemie</p></article>
+        <article class="card"><span class="sym">Bi</span><h3>Biologie</h3><p>Buňka, genetika, anatomie a fyziologie člověka podle požadavků lékařských fakult.</p><p class="for">Medicína, veterina</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Výběr</span>
+        <h2>Které předměty potřebujete právě vy</h2>
+      </div>
+      <div class="matcher">
+        <div class="seg" role="tablist" aria-label="Obory">
+          <button type="button" role="tab" id="d-med" aria-selected="true" data-dir="med">Medicína</button>
+          <button type="button" role="tab" id="d-tech" aria-selected="false" data-dir="tech">Technika a IT</button>
+          <button type="button" role="tab" id="d-chem" aria-selected="false" data-dir="chem">Chemie</button>
+          <button type="button" role="tab" id="d-eco" aria-selected="false" data-dir="eco">Ekonomie</button>
+          <button type="button" role="tab" id="d-hum" aria-selected="false" data-dir="hum">Humanitní obory</button>
+        </div>
+        <div class="dir-result" role="tabpanel" aria-live="polite">
+          <div class="dir-tiles" id="dir-tiles"></div>
+          <div class="dir-text">
+            <h3 id="dir-title" style="font-size: 1.6rem;"></h3>
+            <p id="dir-desc"></p>
+            <p class="prog">Vhodný program: <b id="dir-prog"></b></p>
+            <a class="btn" href="#apply" id="dir-cta">Probrat přípravu <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="team">
+        <div class="team-intro">
+          <span class="tag">Tým</span>
+          <h2>Kdo vás bude učit</h2>
+          <p class="lead">Lektoři, kteří znají české přijímačky zevnitř. <span class="todo">ověřte formulaci</span></p>
+          <div class="nums">
+            <div class="num"><b>—</b><span>studentů se s námi dostalo na VŠ</span><span class="todo">doplňte</span></div>
+            <div class="num"><b>—</b><span>let připravujeme na přijímačky</span><span class="todo">doplňte</span></div>
+          </div>
+        </div>
+        <div class="people">
+          <div class="card person"><div class="ph">Čj</div><div class="info"><h3>Jméno Příjmení</h3><p>Čeština</p><span class="todo">foto a jméno</span></div></div>
+          <div class="card person"><div class="ph">Ch</div><div class="info"><h3>Jméno Příjmení</h3><p>Chemie a biologie</p><span class="todo">foto a jméno</span></div></div>
+          <div class="card person"><div class="ph">Ma</div><div class="info"><h3>Jméno Příjmení</h3><p>Matematika a fyzika</p><span class="todo">foto a jméno</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Formy a ceny</span>
+        <h2>Vyberte si, jak se učit</h2>
+      </div>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Čeština</h3>
+          <ul><li>Skupinově nebo individuálně</li><li>Od nuly do B2</li><li>Příprava na certifikát</li></ul>
+          <dl><div><dt>Délka</dt><dd>— měs.</dd></div><div><dt>Forma</dt><dd>online / prezenčně</dd></div><div><dt>Začátek</dt><dd>—</dd></div></dl>
+          <p class="price">— Kč <small>/ měsíc</small></p>
+          <span class="todo">doplňte cenu</span>
+          <a class="btn ghost" href="#apply">Přihlásit se</a>
+        </div>
+        <div class="card plan pro">
+          <span class="badge">Kompletní příprava</span>
+          <h3>Čeština + předměty</h3>
+          <ul><li>Jazyk a 1–3 odborné předměty</li><li>Nostrifikace a dokumenty</li><li>Zkušební přijímačky</li></ul>
+          <dl><div><dt>Délka</dt><dd>školní rok</dd></div><div><dt>Forma</dt><dd>online / prezenčně</dd></div><div><dt>Začátek</dt><dd>—</dd></div></dl>
+          <p class="price">— Kč <small>/ měsíc</small></p>
+          <span class="todo">doplňte cenu</span>
+          <a class="btn light" href="#apply">Přihlásit se</a>
+        </div>
+        <div class="card plan">
+          <h3>Samostatný předmět</h3>
+          <ul><li>Matematika, fyzika, chemie nebo biologie</li><li>Pro ty, kdo už umí česky</li></ul>
+          <dl><div><dt>Lekce</dt><dd>— min.</dd></div><div><dt>Forma</dt><dd>individuálně</dd></div><div><dt>Začátek</dt><dd>kdykoli</dd></div></dl>
+          <p class="price">— Kč <small>/ lekce</small></p>
+          <span class="todo">doplňte cenu</span>
+          <a class="btn ghost" href="#apply">Přihlásit se</a>
+        </div>
+      </div>
+      <div class="terms">
+        <div class="card"><b>Zkušební lekce zdarma</b><span>Poznáte lektora ještě před platbou</span></div>
+        <div class="card"><b>Platba měsíčně</b><span>Žádná velká částka najednou</span></div>
+        <div class="card"><b>Splátky</b><span>U kompletního programu</span></div>
+        <div class="card"><b>Vše ve smlouvě</b><span>Bez skrytých poplatků</span></div>
+      </div>
+      <p class="note-line">Platební podmínky jsou uvedeny jako příklad. <span class="todo">ponechte to, co u vás platí</span></p>
+    </div>
+  </section>
+
+  <section id="parents" style="padding-top: 0;">
+    <div class="wrap parents">
+      <div class="card parents-copy">
+        <span class="tag">Pro rodiče</span>
+        <h2>Pokrok vidíte, nemusíte nám jen věřit</h2>
+        <p class="lead">Příprava trvá zhruba rok. Každý měsíc dostanete srozumitelnou zprávu o tom, jak se vašemu dítěti daří.</p>
+        <div class="points">
+          <div><b>Docházka</b><span>Evidujeme každou lekci i domácí úkoly</span></div>
+          <div><b>Výsledky testů</b><span>Pravidelné testy z jazyka i předmětů</span></div>
+          <div><b>Zpráva lektora</b><span>Co jde dobře a na čem pracovat</span></div>
+          <div><b>Kontakt s kurátorem</b><span>Odpověď přes Telegram nebo WhatsApp do jednoho dne</span></div>
+        </div>
+        <span class="todo">ponechte body, které skutečně děláte</span>
+      </div>
+      <div class="card report-card">
+        <div class="report" aria-label="Ukázka zprávy pro rodiče">
+          <div class="report-head"><b>Zpráva za říjen</b><span>ukázka</span></div>
+          <div class="bar top"><div><span>Docházka</span><b>95%</b></div><i style="--v: 95%"></i></div>
+          <div class="bar"><div><span>Čeština · úroveň A2</span><b>78%</b></div><i style="--v: 78%"></i></div>
+          <div class="bar"><div><span>Chemie · tematický test</span><b>84%</b></div><i style="--v: 84%"></i></div>
+          <div class="bar"><div><span>Biologie · tematický test</span><b>71%</b></div><i style="--v: 71%"></i></div>
+          <div class="comment"><b>Komentář lektora</b>Dobře postupuje v mluveném projevu. V listopadu se zaměříme na pády a slovní zásobu z biologie.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="reviews">
+        <div class="card pic"><img src="../img/library.jpg" alt="Studentka vybírá knihu v knihovně" width="1000" height="750" loading="lazy"></div>
+        <div class="rev-list">
+          <div class="section-head" style="margin-bottom: 0;"><span class="tag">Reference</span><h2>Příběhy našich studentů</h2></div>
+          <div class="card rev"><span class="q">“</span><p>Zde bude reference studenta: kam se dostal a jak probíhala příprava.</p><span class="who">Jméno · škola · rok přijetí</span><span class="todo">místo pro referenci</span></div>
+          <div class="card rev"><span class="q">“</span><p>Zde bude reference studenta: kam se dostal a jak probíhala příprava.</p><span class="who">Jméno · škola · rok přijetí</span><span class="todo">místo pro referenci</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0;">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <span class="tag">Otázky</span>
+        <h2>Časté otázky</h2>
+        <p class="lead">Nenašli jste odpověď? Zeptejte se na konzultaci zdarma.</p>
+        <a class="btn ghost" href="#apply" style="justify-self: start;">Položit otázku</a>
+      </div>
+      <div class="faq">
+        <details><summary>Můžu začít, i když vůbec neumím česky?</summary><p>Ano. Většina našich studentů začíná od nuly. Čeština je příbuzná s ruštinou a ukrajinštinou, takže první výsledky přicházejí rychle.</p></details>
+        <details><summary>Jak dlouho příprava trvá?</summary><p>Obvykle zhruba rok, než se dostanete od nuly na B2 a projdete předměty. Přesná délka závisí na vstupní úrovni a fakultě.</p></details>
+        <details><summary>Je studium opravdu zdarma?</summary><p>Ano, na veřejných vysokých školách v Česku je studium v češtině zdarma pro všechny včetně cizinců. Placené bývají programy v angličtině.</p></details>
+        <details><summary>Dá se nastoupit hned po střední škole?</summary><p>Většinou ne: je potřeba naučit se jazyk a nostrifikovat maturitu, proto mezi střední a vysokou školou obvykle uplyne přípravný rok.</p></details>
+        <details><summary>Co je nostrifikace?</summary><p>Je to uznání vašeho středoškolského vysvědčení v Česku. Bez ní se nelze zapsat. Obvykle je třeba složit několik zkoušek ze školních předmětů a celý proces trvá několik měsíců. Vysvětlíme, jaké dokumenty jsou potřeba a kdy je podat.</p></details>
+        <details><summary>Je nějaké věkové omezení?</summary><p>Ne. Na českých vysokých školách mají všichni uchazeči stejné podmínky bez ohledu na věk a občanství.</p></details>
+        <details><summary>Probíhají lekce online?</summary><p>Uveďte zde, jak lekce probíhají: online, prezenčně, nebo obojí.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" style="padding-top: 0;">
+    <div class="wrap apply">
+      <div class="card apply-copy">
+        <span class="tag">Zdarma</span>
+        <h2>Začněte konzultací</h2>
+        <p class="lead">Zdarma a online: zjistíme úroveň, pomůžeme vybrat obor a fakultu a sestavíme plán přípravy.</p>
+        <div class="consult">
+          <img src="../img/consult-student.jpg" alt="" width="800" height="1000" loading="lazy">
+          <p><b>Odpovíme do jednoho dne</b><span>česky, ukrajinsky nebo rusky</span></p>
+        </div>
+        <div class="contacts">
+          <div><small>Telefon</small>+420 000 000 000</div>
+          <div><small>E-mail</small>hello@skillslab.cz</div>
+        </div>
+        <div class="messengers">
+          <a class="btn veil" href="https://t.me/skillslab">Telegram</a>
+          <a class="btn veil" href="https://wa.me/420000000000">WhatsApp</a>
+        </div>
+      </div>
+      <div class="card form-card">
+        <form id="lead-form" novalidate>
+          <div id="form-fields" style="display: grid; gap: 16px;">
+            <label for="f-name">Jméno<input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jak vás máme oslovovat"></label>
+            <fieldset class="channels">
+              <legend>Kde vám máme odpovědět?</legend>
+              <input type="radio" name="channel" id="ch-tg" value="Telegram" checked><label for="ch-tg">Telegram</label>
+              <input type="radio" name="channel" id="ch-wa" value="WhatsApp"><label for="ch-wa">WhatsApp</label>
+              <input type="radio" name="channel" id="ch-ph" value="Telefon"><label for="ch-ph">Telefon</label>
+              <input type="radio" name="channel" id="ch-em" value="E-mail"><label for="ch-em">E-mail</label>
+            </fieldset>
+            <label for="f-contact"><span id="f-contact-label">Přezdívka nebo číslo v Telegramu</span><input id="f-contact" name="contact" type="text" required placeholder="@username nebo +420…"></label>
+            <label for="f-goal">Co vás zajímá
+              <select id="f-goal" name="goal">
+                <option>Čeština od nuly</option>
+                <option>Čeština + předměty k přijímačkám</option>
+                <option>Jen předmět (matematika, fyzika, chemie, biologie)</option>
+                <option>Zatím nevím, potřebuji konzultaci</option>
+              </select>
+            </label>
+            <label for="f-uni">Kam se chcete hlásit <span class="small">(nepovinné)</span><input id="f-uni" name="uni" type="text" placeholder="Například lékařská fakulta"></label>
+            <label class="consent" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required><span>Souhlasím se zpracováním osobních údajů, aby mě škola mohla kontaktovat ohledně přihlášky (<a href="#privacy">zásady ochrany osobních údajů</a>).</span></label>
+            <button class="btn" type="submit">Objednat konzultaci <span class="arr">→</span></button>
+            <p class="small" id="form-error" hidden>Vyplňte jméno a kontakt, abychom se vám mohli ozvat.</p>
+          </div>
+          <div class="form-done" id="form-done" hidden>
+            <span class="ok">✓</span>
+            <strong>Děkujeme!</strong>
+            <p>Ozveme se vám do jednoho dne.</p>
+            <p class="small">Koncept: formulář zatím není připojen, přihlášky se nikam neodesílají.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>© 2026 Skills LAB · příprava na přijímačky na české vysoké školy</span>
+      <span>Foto: Unsplash</span>
+    </div>
+    <details class="privacy" id="privacy">
+      <summary>Zásady ochrany osobních údajů</summary>
+      <div class="small">
+        <p><span class="todo">koncept, doplňte údaje firmy</span></p>
+        <p><b>Kdo údaje zpracovává:</b> Skills LAB, [obchodní název, IČO, adresa], e-mail hello@skillslab.cz.</p>
+        <p><b>Jaké údaje:</b> jméno, kontakt (Telegram, WhatsApp, telefon nebo e-mail) a to, co jste napsali v přihlášce.</p>
+        <p><b>Proč:</b> pouze abychom odpověděli na přihlášku a domluvili konzultaci nebo lekce.</p>
+        <p><b>Jak dlouho je uchováváme:</b> až 12 měsíců od posledního kontaktu, pokud jste se nestali naším studentem.</p>
+        <p><b>Vaše práva:</b> podle GDPR můžete své údaje získat, opravit nebo smazat, když napíšete na e-mail výše. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (ÚOOÚ).</p>
+      </div>
+    </details>
+  </div>
+</footer>
+
+<script>
+var header = document.getElementById('header'), burger = document.getElementById('burger');
+burger.addEventListener('click', function () {
+  var open = header.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  burger.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+});
+document.querySelectorAll('.mobile-panel a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
+
+var DIRS = {
+  med:  { title: 'Medicína a farmacie', subj: ['Bi','Ch','Fy','Čj'], desc: 'Nejžádanější fakulty. U přijímaček se obvykle píše biologie a chemie, na některých fakultách i fyzika.', prog: 'Čeština + biologie a chemie', goal: 1 },
+  tech: { title: 'Technické školy a IT', subj: ['Ma','Fy','Čj'], desc: 'Inženýrství, informatika, architektura. Hlavní zkouška: matematika, někdy fyzika.', prog: 'Čeština + matematika a fyzika', goal: 1 },
+  chem: { title: 'Chemie a technologie', subj: ['Ch','Ma','Čj'], desc: 'Chemické a potravinářské technologie, materiálové inženýrství. Připravujeme chemii a matematiku.', prog: 'Čeština + chemie a matematika', goal: 1 },
+  eco:  { title: 'Ekonomie a management', subj: ['Ma','Čj'], desc: 'Ekonomie, finance, management. Často se píše matematika a test studijních předpokladů.', prog: 'Čeština + matematika', goal: 1 },
+  hum:  { title: 'Humanitní obory', subj: ['Čj'], desc: 'Pedagogika, právo, filologie, žurnalistika. Hlavní je tu silná čeština.', prog: 'Čeština do B2', goal: 0 }
+};
+var NAMES = { 'Čj': 'Čeština', 'Ma': 'Matematika', 'Fy': 'Fyzika', 'Ch': 'Chemie', 'Bi': 'Biologie' };
+function showDir(key) {
+  var d = DIRS[key];
+  document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.dir === key ? 'true' : 'false'); });
+  document.getElementById('dir-title').textContent = d.title;
+  document.getElementById('dir-desc').textContent = d.desc;
+  document.getElementById('dir-prog').textContent = d.prog;
+  document.getElementById('dir-tiles').innerHTML = d.subj.map(function (s) {
+    return '<div class="t' + (s === 'Čj' ? ' cz' : '') + '"><b>' + s + '</b><span>' + NAMES[s] + '</span></div>';
+  }).join('');
+  document.getElementById('dir-cta').dataset.goal = d.goal;
+}
+document.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { showDir(b.dataset.dir); }); });
+document.getElementById('dir-cta').addEventListener('click', function () {
+  document.getElementById('f-goal').selectedIndex = Number(this.dataset.goal);
+  document.getElementById('f-uni').value = DIRS[document.querySelector('.seg button[aria-selected="true"]').dataset.dir].title;
+});
+showDir('med');
+
+var CH = {
+  'ch-tg': ['Přezdívka nebo číslo v Telegramu', '@username nebo +420…', 'text'],
+  'ch-wa': ['Číslo WhatsApp', '+420…', 'tel'],
+  'ch-ph': ['Telefonní číslo', '+420…', 'tel'],
+  'ch-em': ['E-mail', 'name@example.com', 'email']
+};
+document.querySelectorAll('.channels input').forEach(function (r) {
+  r.addEventListener('change', function () {
+    var c = CH[r.id], f = document.getElementById('f-contact');
+    document.getElementById('f-contact-label').textContent = c[0];
+    f.placeholder = c[1]; f.type = c[2];
+  });
+});
+
+document.getElementById('lead-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = document.getElementById('f-name').value.trim();
+  var contact = document.getElementById('f-contact').value.trim();
+  var err = document.getElementById('form-error');
+  if (!name || !contact) { err.textContent = 'Vyplňte jméno a kontakt, abychom se vám mohli ozvat.'; err.hidden = false; return; }
+  if (!document.getElementById('f-consent').checked) { err.textContent = 'Zaškrtněte souhlas se zpracováním údajů, jinak přihlášku nemůžeme přijmout.'; err.hidden = false; return; }
+  err.hidden = true;
+  document.getElementById('form-fields').hidden = true;
+  document.getElementById('form-done').hidden = false;
+});
+</script>

@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="ru" href="/">
+<link rel="alternate" hreflang="uk" href="/ua/">
+<link rel="alternate" hreflang="cs" href="/cz/">
 <title>Skills LAB</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Skills LAB: чешский язык с нуля и подготовка по математике, физике, химии и биологии для поступления в вузы Чехии.">
@@ -96,8 +103,8 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .menu a:hover { color: var(--clay); }
 .menu a:hover::after { transform: scaleX(1); }
 .lang { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); flex: none; }
-.lang button { font: 500 0.78rem var(--font-body); color: var(--muted); background: transparent; border: 0; padding: 5px 9px; border-radius: 8px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.lang a { text-decoration: none; display: inline-block;  font: 500 0.78rem var(--font-body); color: var(--muted); background: transparent; border: 0; padding: 5px 9px; border-radius: 8px; cursor: pointer; }
+.lang a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .header-actions { display: flex; gap: 8px; align-items: center; flex: none; }
 .header-actions .btn { padding: 10px 16px; font-size: 0.9rem; }
 .login { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .25s, color .25s; }
@@ -111,6 +118,8 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .header.open .burger span::after { top: 0; transform: rotate(-45deg); }
 .mobile-panel { display: none; }
 @media (max-width: 1080px) { .lang { display: none; } }
+.mobile-panel .lang-m { display: flex; justify-self: start; margin-top: 8px; }
+.mobile-panel .lang-m a { border-bottom: 0; padding: 5px 12px; font-size: 0.85rem; }
 @media (max-width: 960px) {
   .menu, .login { display: none; }
   .header .wrap { justify-content: space-between; gap: 12px; }
@@ -391,9 +400,9 @@ footer { padding-block: 40px; }
       <li><a href="#faq">Вопросы</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Язык сайта">
-      <button type="button" aria-pressed="true">RU</button>
-      <button type="button" aria-pressed="false">UA</button>
-      <button type="button" aria-pressed="false">CZ</button>
+      <a href="/" hreflang="ru" aria-current="page">RU</a>
+      <a href="/ua/" hreflang="uk">UA</a>
+      <a href="/cz/" hreflang="cs">CZ</a>
     </div>
     <div class="header-actions">
       <a class="login" href="#top" title="Вход в учебную платформу (скоро)">Войти</a>
@@ -409,6 +418,11 @@ footer { padding-block: 40px; }
     <a href="#reviews">Отзывы</a>
     <a href="#faq">Вопросы</a>
     <a class="login-m" href="#top">Войти в кабинет студента</a>
+    <div class="lang lang-m" role="group" aria-label="Язык сайта">
+      <a href="/" hreflang="ru" aria-current="page">RU</a>
+      <a href="/ua/" hreflang="uk">UA</a>
+      <a href="/cz/" hreflang="cs">CZ</a>
+    </div>
   </nav>
 </header>
 
@@ -810,9 +824,6 @@ burger.addEventListener('click', function () {
   burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 });
 document.querySelectorAll('.mobile-panel a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
-document.querySelectorAll('.lang button').forEach(function (b) {
-  b.addEventListener('click', function () { document.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
-});
 
 var DIRS = {
   med:  { title: 'Медицина и фармация', subj: ['Bi','Ch','Fy','Čj'], desc: 'Самые конкурсные факультеты. На вступительных обычно сдают биологию и химию, на части факультетов ещё физику.', prog: 'Чешский + биология и химия', goal: 1 },
