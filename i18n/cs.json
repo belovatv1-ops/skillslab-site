@@ -36,7 +36,7 @@
 "Документы": "Dokumenty",
 "Весна – лето": "Jaro – léto",
 "Вступительные экзамены": "Přijímací zkoušky",
-"Пробные тесты в формате вуза, разбор ошибок и поддержка до зачисления.": "Zkušební testy ve formátu školy, rozbor chyb a podpora až do zápisu.",
+"Симуляция вступительного экзамена: реальные задания прошлых лет, ограниченное время, подробный разбор.": "Simulace přijímací zkoušky: skutečné úlohy z minulých let, časový limit, podrobný rozbor.",
 "Сроки примерные и зависят от стартового уровня и факультета.": "Termíny jsou orientační a závisí na vstupní úrovni a fakultě.",
 "проверьте сроки": "ověřte termíny",
 "Всё, что спросят на вступительных": "Vše, co se objeví u přijímaček",
@@ -264,5 +264,6 @@
 "Экзамен": "Zkouška",
 "Гимназии и профильные средние школы": "Gymnázia a odborné střední školy",
 "/ учебный год": "/ školní rok",
-"Подберём на консультации": "Vybereme na konzultaci"
+"Подберём на консультации": "Vybereme na konzultaci",
+"Поддерживаем до самого зачисления.": "Podporujeme vás až do zápisu."
 }
