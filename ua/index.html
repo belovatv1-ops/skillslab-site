@@ -73,6 +73,11 @@ a { color: var(--moss-2); }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 56ch; }
 section { padding-block: clamp(64px, 9vw, 112px); }
 .section-head { display: grid; gap: 16px; margin-bottom: 44px; max-width: 760px; }
+.hint { justify-self: start; display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 0; padding: 16px 22px 16px 18px; border-radius: var(--r-lg); background: var(--clay-soft); color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+.hint svg { flex: none; color: var(--clay); margin-top: 2px; }
+.hint b { font-weight: 600; }
+.hint a { color: var(--clay-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.hint a:hover { color: var(--ink); }
 .todo { font-size: 0.72rem; font-weight: 600; color: #a0522d; background: #fbeadf; padding: 2px 8px; border-radius: 6px; justify-self: start; }
 
 .btn {
@@ -573,7 +578,7 @@ footer { padding-block: 40px; }
       <div class="section-head">
         <span class="tag">Предмети</span>
         <h2>Усе, що запитають на вступних</h2>
-        <p class="lead">Набір предметів залежить від факультету.<br>На консультації складемо план саме для вас.</p>
+        <p class="hint"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span><b>Набір предметів залежить від факультету.</b><br><a href="#apply">На консультації складемо план саме для вас.</a></span></p>
       </div>
       <div class="subj">
         <article class="card cz">
