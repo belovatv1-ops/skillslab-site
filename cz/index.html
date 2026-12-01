@@ -73,6 +73,11 @@ a { color: var(--moss-2); }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 56ch; }
 section { padding-block: clamp(64px, 9vw, 112px); }
 .section-head { display: grid; gap: 16px; margin-bottom: 44px; max-width: 760px; }
+.hint { justify-self: start; display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 0; padding: 16px 22px 16px 18px; border-radius: var(--r-lg); background: var(--clay-soft); color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+.hint svg { flex: none; color: var(--clay); margin-top: 2px; }
+.hint b { font-weight: 600; }
+.hint a { color: var(--clay-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.hint a:hover { color: var(--ink); }
 .todo { font-size: 0.72rem; font-weight: 600; color: #a0522d; background: #fbeadf; padding: 2px 8px; border-radius: 6px; justify-self: start; }
 
 .btn {
@@ -271,7 +276,7 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 @media (max-width: 560px) { .people { grid-template-columns: minmax(0, 1fr); } .person .ph { aspect-ratio: 16 / 9; } }
 
 /* Pricing */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 .plan { display: flex; flex-direction: column; gap: 16px; padding: 30px; }
 .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.96rem; }
 .plan li { display: flex; gap: 10px; }
@@ -283,6 +288,10 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .price { font-family: var(--font-head); font-size: 2.2rem; font-weight: 400; letter-spacing: -0.04em; margin-top: auto; }
 .price small { font-family: var(--font-body); font-size: 0.9rem; color: var(--muted); letter-spacing: 0; }
 .plan .btn { width: 100%; }
+.plan .for { margin: 0; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+.plan .price { margin-top: auto; white-space: nowrap; }
+.plan .price small { display: block; margin-top: 2px; }
+.plan.pro .for { color: var(--on-moss); }
 .plan.pro { background: var(--moss); color: var(--on-moss); border: 0; }
 .plan.pro ul, .plan.pro dt, .plan.pro small { color: var(--on-moss-muted); }
 .plan.pro li::before { color: var(--clay); }
@@ -292,7 +301,9 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .terms .card { padding: 20px 22px; display: grid; gap: 4px; background: var(--sand); border-color: transparent; border-radius: var(--r-lg); }
 .terms b { font-family: var(--font-head); font-weight: 500; }
 .terms span { color: var(--muted); font-size: 0.9rem; }
-@media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .terms { grid-template-columns: minmax(0, 1fr); } }
 
 /* Parents */
@@ -556,7 +567,7 @@ footer { padding-block: 40px; }
         <article class="step"><div class="head"><span class="n">02</span><span class="when">Měsíce 4–9</span></div><h3>Jazyk pro studium</h3><p>Akademická slovní zásoba, porozumění přednáškám, příprava na certifikát B2.</p><span class="lvl">B1–B2</span></article>
         <article class="step"><div class="head"><span class="n">03</span><span class="when">Od 4. měsíce</span></div><h3>Předměty v češtině</h3><p>Odborné předměty podle požadavků přijímaček, souběžně s jazykem.</p><span class="lvl">Ma · Fy · Ch · Bi</span></article>
         <article class="step"><div class="head"><span class="n">04</span><span class="when">Zima – jaro</span></div><h3>Dokumenty a nostrifikace</h3><p>Veškerou administrativu s dokumenty bereme na sebe.<br>Kariérní poradenství a výběr škol, podání přihlášky, hlídání důležitých termínů, nostrifikace maturity a zvací dopis ze školy.</p><span class="lvl">Dokumenty</span></article>
-        <article class="step last"><div class="head"><span class="n">05</span><span class="when">Jaro – léto</span></div><h3>Přijímací zkoušky</h3><p>Zkušební testy ve formátu školy, rozbor chyb a podpora až do zápisu.</p><span class="lvl">Přijímačky</span></article>
+        <article class="step last"><div class="head"><span class="n">05</span><span class="when">Jaro – léto</span></div><h3>Přijímací zkoušky</h3><p>Simulace přijímací zkoušky: skutečné úlohy z minulých let, časový limit, podrobný rozbor.<br>Podporujeme vás až do zápisu.</p><span class="lvl">Přijímačky</span></article>
       </div>
       <p class="note-line">Termíny jsou orientační a závisí na vstupní úrovni a fakultě. <span class="todo">ověřte termíny</span></p>
     </div>
@@ -567,7 +578,7 @@ footer { padding-block: 40px; }
       <div class="section-head">
         <span class="tag">Předměty</span>
         <h2>Vše, co se objeví u přijímaček</h2>
-        <p class="lead">Předměty závisí na fakultě.<br>Na konzultaci sestavíme plán přímo pro vás.</p>
+        <p class="hint"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span><b>Předměty závisí na fakultě.</b><br><a href="#apply">Na konzultaci sestavíme plán přímo pro vás.</a></span></p>
       </div>
       <div class="subj">
         <article class="card cz">
@@ -621,34 +632,42 @@ footer { padding-block: 40px; }
   <section id="plans" style="padding-top: 0;">
     <div class="wrap">
       <div class="section-head">
-        <span class="tag">Formy a ceny</span>
-        <h2>Vyberte si, jak se učit</h2>
+        <span class="tag">Programy a ceny</span>
+        <h2>Vyberte si svůj program</h2>
       </div>
       <div class="plans">
         <div class="card plan">
-          <h3>Čeština</h3>
-          <ul><li>Skupinově nebo individuálně</li><li>Od nuly do B2</li><li>Příprava na certifikát</li></ul>
-          <dl><div><dt>Délka</dt><dd>— měs.</dd></div><div><dt>Forma</dt><dd>online / prezenčně</dd></div><div><dt>Začátek</dt><dd>—</dd></div></dl>
-          <p class="price">— Kč <small>/ měsíc</small></p>
-          <span class="todo">doplňte cenu</span>
-          <a class="btn ghost" href="#apply">Přihlásit se</a>
-        </div>
-        <div class="card plan pro">
-          <span class="badge">Kompletní příprava</span>
-          <h3>Čeština + předměty</h3>
-          <ul><li>Jazyk a 1–3 odborné předměty</li><li>Nostrifikace a dokumenty</li><li>Zkušební přijímačky</li></ul>
-          <dl><div><dt>Délka</dt><dd>školní rok</dd></div><div><dt>Forma</dt><dd>online / prezenčně</dd></div><div><dt>Začátek</dt><dd>—</dd></div></dl>
-          <p class="price">— Kč <small>/ měsíc</small></p>
-          <span class="todo">doplňte cenu</span>
-          <a class="btn light" href="#apply">Přihlásit se</a>
+          <h3>Technické vysoké školy</h3>
+          <ul><li>Čeština od nuly do B2</li><li>Matematika v češtině, celoroční kurz</li><li>Kompletní doprovod: výběr školy, přihláška, nostrifikace</li></ul>
+          <dl><div><dt>Délka</dt><dd>školní rok</dd></div><div><dt>Předměty</dt><dd>Čj · Ma</dd></div></dl>
+          <p class="for">Inženýrství, IT, architektura, chemické technologie</p>
+          <p class="price">4 800 € <small>/ školní rok</small></p>
+          <a class="btn ghost" href="#apply" data-goal="0">Přihlásit se</a>
         </div>
         <div class="card plan">
-          <h3>Samostatný předmět</h3>
-          <ul><li>Matematika, fyzika, chemie nebo biologie</li><li>Pro ty, kdo už umí česky</li></ul>
-          <dl><div><dt>Lekce</dt><dd>— min.</dd></div><div><dt>Forma</dt><dd>individuálně</dd></div><div><dt>Začátek</dt><dd>kdykoli</dd></div></dl>
-          <p class="price">— Kč <small>/ lekce</small></p>
-          <span class="todo">doplňte cenu</span>
-          <a class="btn ghost" href="#apply">Přihlásit se</a>
+          <h3>Ekonomické vysoké školy</h3>
+          <ul><li>Čeština od nuly do B2</li><li>Matematika v češtině, celoroční kurz</li><li>Kompletní doprovod: výběr školy, přihláška, nostrifikace</li></ul>
+          <dl><div><dt>Délka</dt><dd>školní rok</dd></div><div><dt>Předměty</dt><dd>Čj · Ma</dd></div></dl>
+          <p class="for">Ekonomie, finance, management</p>
+          <p class="price">4 800 € <small>/ školní rok</small></p>
+          <a class="btn ghost" href="#apply" data-goal="1">Přihlásit se</a>
+        </div>
+        <div class="card plan pro">
+          <span class="badge">Nejkompletnější</span>
+          <h3>Lékařské fakulty</h3>
+          <ul><li>Čeština do úrovně B2–C1</li><li>Lékařská terminologie a konverzace</li><li>Biologie, chemie a fyzika v češtině</li><li>Kompletní doprovod: výběr školy, přihláška, nostrifikace</li></ul>
+          <dl><div><dt>Délka</dt><dd>školní rok</dd></div><div><dt>Předměty</dt><dd>Čj · Bi · Ch · Fy</dd></div></dl>
+          <p class="for">Medicína, zubní lékařství, farmacie</p>
+          <p class="price">5 600 € <small>/ školní rok</small></p>
+          <a class="btn light" href="#apply" data-goal="2">Přihlásit se</a>
+        </div>
+        <div class="card plan">
+          <h3>Střední školy</h3>
+          <ul><li>Doprovod při přijímacím řízení na českou střední školu</li><li>Příprava na jednotnou přijímací zkoušku CERMAT</li><li>Čeština</li></ul>
+          <dl><div><dt>Délka</dt><dd>školní rok</dd></div><div><dt>Zkouška</dt><dd>CERMAT</dd></div></dl>
+          <p class="for">Gymnázia a odborné střední školy</p>
+          <p class="price">5 000 € <small>/ školní rok</small></p>
+          <a class="btn ghost" href="#apply" data-goal="3">Přihlásit se</a>
         </div>
       </div>
       <div class="terms">
@@ -754,9 +773,10 @@ footer { padding-block: 40px; }
             <label for="f-contact"><span id="f-contact-label">Přezdívka nebo číslo v Telegramu</span><input id="f-contact" name="contact" type="text" required placeholder="@username nebo +420…"></label>
             <label for="f-goal">Co vás zajímá
               <select id="f-goal" name="goal">
-                <option>Čeština od nuly</option>
-                <option>Čeština + předměty k přijímačkám</option>
-                <option>Jen předmět (matematika, fyzika, chemie, biologie)</option>
+                <option>Technické vysoké školy</option>
+                <option>Ekonomické vysoké školy</option>
+                <option>Lékařské fakulty</option>
+                <option>Střední školy</option>
                 <option>Zatím nevím, potřebuji konzultaci</option>
               </select>
             </label>
@@ -807,11 +827,11 @@ burger.addEventListener('click', function () {
 document.querySelectorAll('.mobile-panel a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
 
 var DIRS = {
-  med:  { title: 'Medicína a farmacie', subj: ['Bi','Ch','Fy','Čj'], desc: 'Nejžádanější fakulty.<br>U přijímaček se obvykle píše biologie a chemie, na některých fakultách i fyzika.', prog: 'Čeština + biologie a chemie', goal: 1 },
-  tech: { title: 'Technické školy a IT', subj: ['Ma','Fy','Čj'], desc: 'Inženýrství, informatika, architektura.<br>Hlavní zkouška: matematika, někdy fyzika.', prog: 'Čeština + matematika a fyzika', goal: 1 },
-  chem: { title: 'Chemie a technologie', subj: ['Ch','Ma','Čj'], desc: 'Chemické a potravinářské technologie, materiálové inženýrství.<br>Připravujeme chemii a matematiku.', prog: 'Čeština + chemie a matematika', goal: 1 },
-  eco:  { title: 'Ekonomie a management', subj: ['Ma','Čj'], desc: 'Ekonomie, finance, management.<br>Často se píše matematika a test studijních předpokladů.', prog: 'Čeština + matematika', goal: 1 },
-  hum:  { title: 'Humanitní obory', subj: ['Čj'], desc: 'Pedagogika, právo, filologie, žurnalistika.<br>Hlavní je tu silná čeština.', prog: 'Čeština do B2', goal: 0 }
+  med:  { title: 'Medicína a farmacie', subj: ['Bi','Ch','Fy','Čj'], desc: 'Nejžádanější fakulty.<br>U přijímaček se obvykle píše biologie a chemie, na některých fakultách i fyzika.', prog: 'Lékařské fakulty: čeština + biologie, chemie a fyzika', goal: 2 },
+  tech: { title: 'Technické školy a IT', subj: ['Ma','Fy','Čj'], desc: 'Inženýrství, informatika, architektura.<br>Hlavní zkouška: matematika, někdy fyzika.', prog: 'Technické vysoké školy: čeština + matematika', goal: 0 },
+  chem: { title: 'Chemie a technologie', subj: ['Ch','Ma','Čj'], desc: 'Chemické a potravinářské technologie, materiálové inženýrství.<br>Připravujeme chemii a matematiku.', prog: 'Technické vysoké školy: čeština + matematika', goal: 0 },
+  eco:  { title: 'Ekonomie a management', subj: ['Ma','Čj'], desc: 'Ekonomie, finance, management.<br>Často se píše matematika a test studijních předpokladů.', prog: 'Ekonomické vysoké školy: čeština + matematika', goal: 1 },
+  hum:  { title: 'Humanitní obory', subj: ['Čj'], desc: 'Pedagogika, právo, filologie, žurnalistika.<br>Hlavní je tu silná čeština.', prog: 'Vybereme na konzultaci', goal: 4 }
 };
 var NAMES = { 'Čj': 'Čeština', 'Ma': 'Matematika', 'Fy': 'Fyzika', 'Ch': 'Chemie', 'Bi': 'Biologie' };
 function showDir(key) {
@@ -830,6 +850,7 @@ document.getElementById('dir-cta').addEventListener('click', function () {
   document.getElementById('f-goal').selectedIndex = Number(this.dataset.goal);
   document.getElementById('f-uni').value = DIRS[document.querySelector('.seg button[aria-selected="true"]').dataset.dir].title;
 });
+document.querySelectorAll('.plan .btn[data-goal]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('f-goal').selectedIndex = Number(a.dataset.goal); }); });
 showDir('med');
 
 var CH = {
