@@ -827,10 +827,10 @@ burger.addEventListener('click', function () {
 document.querySelectorAll('.mobile-panel a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
 
 var DIRS = {
-  med:  { title: 'Medicína a farmacie', subj: ['Bi','Ch','Fy','Čj'], desc: 'Nejžádanější fakulty.<br>U přijímaček se obvykle píše biologie a chemie, na některých fakultách i fyzika.', prog: 'Lékařské fakulty', goal: 2 },
-  tech: { title: 'Technické školy a IT', subj: ['Ma','Fy','Čj'], desc: 'Inženýrství, informatika, architektura.<br>Hlavní zkouška: matematika, někdy fyzika.', prog: 'Technické vysoké školy', goal: 0 },
-  chem: { title: 'Chemie a technologie', subj: ['Ch','Ma','Čj'], desc: 'Chemické a potravinářské technologie, materiálové inženýrství.<br>Připravujeme chemii a matematiku.', prog: 'Technické vysoké školy', goal: 0 },
-  eco:  { title: 'Ekonomie a management', subj: ['Ma','Čj'], desc: 'Ekonomie, finance, management.<br>Často se píše matematika a test studijních předpokladů.', prog: 'Ekonomické vysoké školy', goal: 1 },
+  med:  { title: 'Medicína a farmacie', subj: ['Bi','Ch','Fy','Čj'], desc: 'Nejžádanější fakulty.<br>U přijímaček se obvykle píše biologie a chemie, na některých fakultách i fyzika.', prog: 'Lékařské fakulty: čeština + biologie, chemie a fyzika', goal: 2 },
+  tech: { title: 'Technické školy a IT', subj: ['Ma','Fy','Čj'], desc: 'Inženýrství, informatika, architektura.<br>Hlavní zkouška: matematika, někdy fyzika.', prog: 'Technické vysoké školy: čeština + matematika', goal: 0 },
+  chem: { title: 'Chemie a technologie', subj: ['Ch','Ma','Čj'], desc: 'Chemické a potravinářské technologie, materiálové inženýrství.<br>Připravujeme chemii a matematiku.', prog: 'Technické vysoké školy: čeština + matematika', goal: 0 },
+  eco:  { title: 'Ekonomie a management', subj: ['Ma','Čj'], desc: 'Ekonomie, finance, management.<br>Často se píše matematika a test studijních předpokladů.', prog: 'Ekonomické vysoké školy: čeština + matematika', goal: 1 },
   hum:  { title: 'Humanitní obory', subj: ['Čj'], desc: 'Pedagogika, právo, filologie, žurnalistika.<br>Hlavní je tu silná čeština.', prog: 'Vybereme na konzultaci', goal: 4 }
 };
 var NAMES = { 'Čj': 'Čeština', 'Ma': 'Matematika', 'Fy': 'Fyzika', 'Ch': 'Chemie', 'Bi': 'Biologie' };
