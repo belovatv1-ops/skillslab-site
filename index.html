@@ -271,7 +271,7 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 @media (max-width: 560px) { .people { grid-template-columns: minmax(0, 1fr); } .person .ph { aspect-ratio: 16 / 9; } }
 
 /* Pricing */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 .plan { display: flex; flex-direction: column; gap: 16px; padding: 30px; }
 .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.96rem; }
 .plan li { display: flex; gap: 10px; }
@@ -283,6 +283,10 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .price { font-family: var(--font-head); font-size: 2.2rem; font-weight: 400; letter-spacing: -0.04em; margin-top: auto; }
 .price small { font-family: var(--font-body); font-size: 0.9rem; color: var(--muted); letter-spacing: 0; }
 .plan .btn { width: 100%; }
+.plan .for { margin: 0; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+.plan .price { margin-top: auto; white-space: nowrap; }
+.plan .price small { display: block; margin-top: 2px; }
+.plan.pro .for { color: var(--on-moss); }
 .plan.pro { background: var(--moss); color: var(--on-moss); border: 0; }
 .plan.pro ul, .plan.pro dt, .plan.pro small { color: var(--on-moss-muted); }
 .plan.pro li::before { color: var(--clay); }
@@ -292,7 +296,9 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .terms .card { padding: 20px 22px; display: grid; gap: 4px; background: var(--sand); border-color: transparent; border-radius: var(--r-lg); }
 .terms b { font-family: var(--font-head); font-weight: 500; }
 .terms span { color: var(--muted); font-size: 0.9rem; }
-@media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); } .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .terms { grid-template-columns: minmax(0, 1fr); } }
 
 /* Parents */
@@ -621,34 +627,42 @@ footer { padding-block: 40px; }
   <section id="plans" style="padding-top: 0;">
     <div class="wrap">
       <div class="section-head">
-        <span class="tag">Форматы и цены</span>
-        <h2>Выберите, как заниматься</h2>
+        <span class="tag">Программы и цены</span>
+        <h2>Выберите свою программу</h2>
       </div>
       <div class="plans">
         <div class="card plan">
-          <h3>Чешский язык</h3>
-          <ul><li>Группа или индивидуально</li><li>С нуля до B2</li><li>Подготовка к сертификату</li></ul>
-          <dl><div><dt>Срок</dt><dd>— мес.</dd></div><div><dt>Формат</dt><dd>онлайн / очно</dd></div><div><dt>Старт</dt><dd>—</dd></div></dl>
-          <p class="price">— Kč <small>/ месяц</small></p>
-          <span class="todo">укажите цену</span>
-          <a class="btn ghost" href="#apply">Записаться</a>
-        </div>
-        <div class="card plan pro">
-          <span class="badge">Полная подготовка</span>
-          <h3>Чешский + предметы</h3>
-          <ul><li>Язык и 1–3 профильных предмета</li><li>Нострификация и документы</li><li>Пробные вступительные</li></ul>
-          <dl><div><dt>Срок</dt><dd>учебный год</dd></div><div><dt>Формат</dt><dd>онлайн / очно</dd></div><div><dt>Старт</dt><dd>—</dd></div></dl>
-          <p class="price">— Kč <small>/ месяц</small></p>
-          <span class="todo">укажите цену</span>
-          <a class="btn light" href="#apply">Записаться</a>
+          <h3>Технические вузы</h3>
+          <ul><li>Чешский язык с нуля до B2</li><li>Математика на чешском, курс на весь год</li><li>Сопровождение под ключ: выбор вуза, přihláška, нострификация</li></ul>
+          <dl><div><dt>Срок</dt><dd>учебный год</dd></div><div><dt>Предметы</dt><dd>Čj · Ma</dd></div></dl>
+          <p class="for">Инженерия, IT, архитектура, химические технологии</p>
+          <p class="price">4 770 € <small>/ учебный год</small></p>
+          <a class="btn ghost" href="#apply" data-goal="0">Записаться</a>
         </div>
         <div class="card plan">
-          <h3>Отдельный предмет</h3>
-          <ul><li>Математика, физика, химия или биология</li><li>Для тех, кто уже знает чешский</li></ul>
-          <dl><div><dt>Урок</dt><dd>— мин.</dd></div><div><dt>Формат</dt><dd>индивидуально</dd></div><div><dt>Старт</dt><dd>в любой момент</dd></div></dl>
-          <p class="price">— Kč <small>/ урок</small></p>
-          <span class="todo">укажите цену</span>
-          <a class="btn ghost" href="#apply">Записаться</a>
+          <h3>Экономические вузы</h3>
+          <ul><li>Чешский язык с нуля до B2</li><li>Математика на чешском, курс на весь год</li><li>Сопровождение под ключ: выбор вуза, přihláška, нострификация</li></ul>
+          <dl><div><dt>Срок</dt><dd>учебный год</dd></div><div><dt>Предметы</dt><dd>Čj · Ma</dd></div></dl>
+          <p class="for">Экономика, финансы, менеджмент</p>
+          <p class="price">4 770 € <small>/ учебный год</small></p>
+          <a class="btn ghost" href="#apply" data-goal="1">Записаться</a>
+        </div>
+        <div class="card plan pro">
+          <span class="badge">Самая полная</span>
+          <h3>Медицинские вузы</h3>
+          <ul><li>Чешский язык до B2–C1</li><li>Медицинская терминология и разговорная практика</li><li>Биология, химия и физика на чешском</li><li>Сопровождение под ключ: выбор вуза, přihláška, нострификация</li></ul>
+          <dl><div><dt>Срок</dt><dd>учебный год</dd></div><div><dt>Предметы</dt><dd>Čj · Bi · Ch · Fy</dd></div></dl>
+          <p class="for">Медицина, стоматология, фармация</p>
+          <p class="price">5 580 € <small>/ учебный год</small></p>
+          <a class="btn light" href="#apply" data-goal="2">Записаться</a>
+        </div>
+        <div class="card plan">
+          <h3>Средние школы</h3>
+          <ul><li>Сопровождение при поступлении в чешскую среднюю школу</li><li>Подготовка к единому экзамену CERMAT</li><li>Чешский язык</li></ul>
+          <dl><div><dt>Срок</dt><dd>учебный год</dd></div><div><dt>Экзамен</dt><dd>CERMAT</dd></div></dl>
+          <p class="for">Гимназии и профильные средние школы</p>
+          <p class="price">5 000 € <small>/ учебный год</small></p>
+          <a class="btn ghost" href="#apply" data-goal="3">Записаться</a>
         </div>
       </div>
       <div class="terms">
@@ -754,9 +768,10 @@ footer { padding-block: 40px; }
             <label for="f-contact"><span id="f-contact-label">Ник или номер в Telegram</span><input id="f-contact" name="contact" type="text" required placeholder="@username или +420…"></label>
             <label for="f-goal">Что интересует
               <select id="f-goal" name="goal">
-                <option>Чешский с нуля</option>
-                <option>Чешский + предметы для поступления</option>
-                <option>Только предмет (математика, физика, химия, биология)</option>
+                <option>Технические вузы</option>
+                <option>Экономические вузы</option>
+                <option>Медицинские вузы</option>
+                <option>Средние школы</option>
                 <option>Пока не знаю, нужна консультация</option>
               </select>
             </label>
@@ -807,11 +822,11 @@ burger.addEventListener('click', function () {
 document.querySelectorAll('.mobile-panel a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
 
 var DIRS = {
-  med:  { title: 'Медицина и фармация', subj: ['Bi','Ch','Fy','Čj'], desc: 'Самые конкурсные факультеты.<br>На вступительных обычно сдают биологию и химию, на части факультетов ещё физику.', prog: 'Чешский + биология и химия', goal: 1 },
-  tech: { title: 'Технические вузы и IT', subj: ['Ma','Fy','Čj'], desc: 'Инженерия, информатика, архитектура.<br>Главный экзамен: математика, иногда физика.', prog: 'Чешский + математика и физика', goal: 1 },
-  chem: { title: 'Химия и технологии', subj: ['Ch','Ma','Čj'], desc: 'Химические и пищевые технологии, материаловедение.<br>Готовим химию и математику.', prog: 'Чешский + химия и математика', goal: 1 },
-  eco:  { title: 'Экономика и менеджмент', subj: ['Ma','Čj'], desc: 'Экономика, финансы, менеджмент.<br>Часто сдают математику и тест общих учебных способностей.', prog: 'Чешский + математика', goal: 1 },
-  hum:  { title: 'Гуманитарные специальности', subj: ['Čj'], desc: 'Педагогика, право, филология, журналистика.<br>Главное здесь: сильный чешский язык.', prog: 'Чешский язык до B2', goal: 0 }
+  med:  { title: 'Медицина и фармация', subj: ['Bi','Ch','Fy','Čj'], desc: 'Самые конкурсные факультеты.<br>На вступительных обычно сдают биологию и химию, на части факультетов ещё физику.', prog: 'Медицинские вузы', goal: 2 },
+  tech: { title: 'Технические вузы и IT', subj: ['Ma','Fy','Čj'], desc: 'Инженерия, информатика, архитектура.<br>Главный экзамен: математика, иногда физика.', prog: 'Технические вузы', goal: 0 },
+  chem: { title: 'Химия и технологии', subj: ['Ch','Ma','Čj'], desc: 'Химические и пищевые технологии, материаловедение.<br>Готовим химию и математику.', prog: 'Технические вузы', goal: 0 },
+  eco:  { title: 'Экономика и менеджмент', subj: ['Ma','Čj'], desc: 'Экономика, финансы, менеджмент.<br>Часто сдают математику и тест общих учебных способностей.', prog: 'Экономические вузы', goal: 1 },
+  hum:  { title: 'Гуманитарные специальности', subj: ['Čj'], desc: 'Педагогика, право, филология, журналистика.<br>Главное здесь: сильный чешский язык.', prog: 'Подберём на консультации', goal: 4 }
 };
 var NAMES = { 'Čj': 'Čeština', 'Ma': 'Matematika', 'Fy': 'Fyzika', 'Ch': 'Chemie', 'Bi': 'Biologie' };
 function showDir(key) {
@@ -830,6 +845,7 @@ document.getElementById('dir-cta').addEventListener('click', function () {
   document.getElementById('f-goal').selectedIndex = Number(this.dataset.goal);
   document.getElementById('f-uni').value = DIRS[document.querySelector('.seg button[aria-selected="true"]').dataset.dir].title;
 });
+document.querySelectorAll('.plan .btn[data-goal]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('f-goal').selectedIndex = Number(a.dataset.goal); }); });
 showDir('med');
 
 var CH = {
