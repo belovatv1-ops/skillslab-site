@@ -1,2 +1,4 @@
 /hidden/*
   X-Robots-Tag: noindex, nofollow
+/blog-src/*
+  X-Robots-Tag: noindex, nofollow

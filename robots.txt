@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /hidden/
+Disallow: /blog-src/
 
 Sitemap: https://skillslab.cz/sitemap.xml

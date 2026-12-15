@@ -148,7 +148,7 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .logo-mark { width: 34px; height: 34px; border-radius: 50% 50% 50% 12px; background: var(--moss); color: var(--on-moss); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; position: relative; }
 .logo-mark::after { content: ""; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
 .menu { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; flex: 1; }
-.menu a { position: relative; display: inline-block; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 8px 12px; transition: color .25s; }
+.menu a { position: relative; display: inline-block; white-space: nowrap; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 8px 12px; transition: color .25s; }
 .menu a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1.5px; background: var(--clay); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
 .menu a:hover { color: var(--clay); }
 .menu a:hover::after { transform: scaleX(1); }
@@ -167,10 +167,10 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .header.open .burger span::before { top: 0; transform: rotate(45deg); }
 .header.open .burger span::after { top: 0; transform: rotate(-45deg); }
 .mobile-panel { display: none; }
-@media (max-width: 1080px) { .lang { display: none; } }
+@media (max-width: 1240px) { .lang { display: none; } }
 .mobile-panel .lang-m { display: flex; justify-self: start; margin-top: 8px; }
 .mobile-panel .lang-m a { border-bottom: 0; padding: 5px 12px; font-size: 0.85rem; }
-@media (max-width: 960px) {
+@media (max-width: 1240px) {
   .menu, .login { display: none; }
   .header .wrap { justify-content: space-between; gap: 12px; }
   .burger { display: grid; }
@@ -432,6 +432,7 @@ form .btn { width: 100%; }
 
 footer { padding-block: 40px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.9rem; padding-top: 24px; border-top: 1px solid var(--line); }
+.foot a { color: var(--muted); }
 .privacy { margin-top: 16px; }
 .privacy summary { cursor: pointer; color: var(--moss-2); font-size: 0.9rem; }
 .privacy div { display: grid; gap: 8px; margin-top: 12px; max-width: 70ch; }
@@ -454,6 +455,7 @@ footer { padding-block: 40px; }
       <li><a href="#parents">Родителям</a></li>
       <li><a href="#reviews">Отзывы</a></li>
       <li><a href="#faq">Вопросы</a></li>
+      <li><a href="/blog/">Блог</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Язык сайта">
       <a href="/" hreflang="ru" aria-current="page">RU</a>
@@ -473,6 +475,7 @@ footer { padding-block: 40px; }
     <a href="#parents">Родителям</a>
     <a href="#reviews">Отзывы</a>
     <a href="#faq">Вопросы</a>
+    <a href="/blog/">Блог</a>
     <a class="login-m" href="#top">Войти в кабинет студента</a>
     <div class="lang lang-m" role="group" aria-label="Язык сайта">
       <a href="/" hreflang="ru" aria-current="page">RU</a>
@@ -846,7 +849,7 @@ footer { padding-block: 40px; }
   <div class="wrap">
     <div class="foot">
       <span>© 2026 Skills LAB · подготовка к поступлению в вузы Чехии</span>
-      <span>Фото: Unsplash</span>
+      <span><a href="/blog/">Блог о поступлении</a> · Фото: Unsplash</span>
     </div>
     <details class="privacy" id="privacy">
       <summary>Политика конфиденциальности</summary>
