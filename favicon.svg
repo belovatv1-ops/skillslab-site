@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 0 A60 60 0 0 1 120 60 A60 60 0 0 1 60 120 H18 A18 18 0 0 1 0 102 V60 A60 60 0 0 1 60 0 Z" fill="#3c4936"/>
+  <text x="60" y="76" text-anchor="middle" font-family="Geologica, Arial, Helvetica, sans-serif" font-size="44" font-weight="600" letter-spacing="-1" fill="#f1f2ea">SL</text>
+  <circle cx="99" cy="21" r="9" fill="#ff6a13"/>
+</svg>

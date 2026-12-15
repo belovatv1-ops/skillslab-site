@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hidden/
+
+Sitemap: https://skillslab.cz/sitemap.xml
