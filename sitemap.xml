@@ -24,4 +24,196 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/"/>
   </url>
+  <url>
+    <loc>https://skillslab.cz/blog/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/yak-vstupyty-do-vyshu-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/jak-se-dostat-na-vysokou-skolu-v-cesku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/yak-vstupyty-do-vyshu-chekhii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/yak-vstupyty-do-vyshu-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/jak-se-dostat-na-vysokou-skolu-v-cesku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/jak-se-dostat-na-vysokou-skolu-v-cesku/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/yak-vstupyty-do-vyshu-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/jak-se-dostat-na-vysokou-skolu-v-cesku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/kak-postupit-v-vuz-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/nostrifikaciya-attestata/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/nostrifikaciya-attestata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/nostryfikatsiia-atestata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/nostrifikace-vysvedceni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/nostrifikaciya-attestata/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/nostryfikatsiia-atestata/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/nostrifikaciya-attestata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/nostryfikatsiia-atestata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/nostrifikace-vysvedceni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/nostrifikaciya-attestata/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/nostrifikace-vysvedceni/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/nostrifikaciya-attestata/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/nostryfikatsiia-atestata/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/nostrifikace-vysvedceni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/nostrifikaciya-attestata/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/vstupni-ispyty-v-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/prijimaci-zkousky-na-vysokou-skolu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/vstupni-ispyty-v-chekhii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/vstupni-ispyty-v-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/prijimaci-zkousky-na-vysokou-skolu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/prijimaci-zkousky-na-vysokou-skolu/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/vstupni-ispyty-v-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/prijimaci-zkousky-na-vysokou-skolu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/vstupitelnye-ekzameny-v-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/riven-cheskoi-dlia-vstupu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/uroven-cestiny-pro-prijeti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/riven-cheskoi-dlia-vstupu/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/riven-cheskoi-dlia-vstupu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/uroven-cestiny-pro-prijeti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/uroven-cestiny-pro-prijeti/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/riven-cheskoi-dlia-vstupu/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/uroven-cestiny-pro-prijeti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/uroven-cheshskogo-dlya-postupleniya/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/medicinskie-fakultety-chehii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/medicinskie-fakultety-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/medychni-fakultety-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/lekarske-fakulty-v-cesku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/medicinskie-fakultety-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/medychni-fakultety-chekhii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/medicinskie-fakultety-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/medychni-fakultety-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/lekarske-fakulty-v-cesku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/medicinskie-fakultety-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/lekarske-fakulty-v-cesku/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/medicinskie-fakultety-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/medychni-fakultety-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/lekarske-fakulty-v-cesku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/medicinskie-fakultety-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/kalendar-abiturienta/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/kalendar-abiturienta/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/kalendar-vstupnyka/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/harmonogram-prijimaciho-rizeni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/kalendar-abiturienta/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/kalendar-vstupnyka/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/kalendar-abiturienta/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/kalendar-vstupnyka/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/harmonogram-prijimaciho-rizeni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/kalendar-abiturienta/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/harmonogram-prijimaciho-rizeni/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/kalendar-abiturienta/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/kalendar-vstupnyka/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/harmonogram-prijimaciho-rizeni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/kalendar-abiturienta/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/bezkoshtovne-navchannia-v-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/studium-v-cesku-zdarma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/ua/blog/bezkoshtovne-navchannia-v-chekhii/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/bezkoshtovne-navchannia-v-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/studium-v-cesku-zdarma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/"/>
+  </url>
+  <url>
+    <loc>https://skillslab.cz/cz/blog/studium-v-cesku-zdarma/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://skillslab.cz/ua/blog/bezkoshtovne-navchannia-v-chekhii/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://skillslab.cz/cz/blog/studium-v-cesku-zdarma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skillslab.cz/blog/besplatnoe-obuchenie-v-chehii/"/>
+  </url>
 </urlset>

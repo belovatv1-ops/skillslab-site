@@ -37,6 +37,7 @@ for folder, (code, fname) in LANGS.items():
                  ('"inLanguage": "ru"', '"inLanguage": "%s"' % code)]:
         assert a in html, a
         html = html.replace(a, b, 1)
+    html = html.replace('href="/blog/"', 'href="/%s/blog/"' % folder)
     html = html.replace(' aria-current="page">RU<', '>RU<')
     html = html.replace('hreflang="%s">' % code, 'hreflang="%s" aria-current="page">' % code)
     os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
