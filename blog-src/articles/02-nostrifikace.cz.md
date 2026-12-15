@@ -36,7 +36,7 @@ Podpisy a razítka na zahraničních dokladech je obvykle potřeba nechat ověř
 
 ## Kolik to stojí a jak dlouho se čeká
 
-Správní poplatek za nostrifikaci je **3 000 Kč** (uvádí ho Portál veřejné správy a například Olomoucký kraj v roce 2026). Připočítejte překlad u soudního tlumočníka, který často vyjde dráž než samotný poplatek.
+Správní poplatek za nostrifikaci na krajském úřadě je **3 000 Kč**. Platí od 1. března 2025, dřív to bylo 1 000 Kč, takže na starších stránkách škol se ještě můžete setkat s původní částkou. Držitelé dočasné ochrany z Ukrajiny, kteří ji mají méně než 12 měsíců, poplatek neplatí. Připočítejte překlad u soudního tlumočníka, který často vyjde dráž než samotný poplatek.
 
 Úřad má podle zákona rozhodnout do 30 dnů od zahájení řízení. Ve složitějších případech, hlavně když nařídí zkoušky, se to protáhne na několik měsíců.
 
@@ -55,7 +55,7 @@ V některých případech ano. Řada fakult nabízí, že vysvědčení posoudí
 - klasickou nostrifikaci z krajského úřadu;
 - evropskou maturitu;
 - vysvědčení ze Slovenska, Polska, Maďarska a Slovinska, která jsou rovnocenná automaticky;
-- zahraniční vysvědčení, které fakulta posoudí sama za poplatek (zhruba 960–990 Kč).
+- zahraniční vysvědčení, které fakulta posoudí sama za poplatek. Výši si určuje každá fakulta, na 3. LF UK je to zhruba 960–990 Kč.
 
 Důležitý detail: takové uznání platí jen pro danou školu. Pokud se hlásíte na více fakult, bývá obecná nostrifikace na krajském úřadě praktičtější.
 
@@ -66,5 +66,6 @@ Doklad o vzdělání se odevzdává k zápisu. Na zmíněné 3. LF UK musely dok
 Zdroje:
 - [Portal.gov.cz: Nostrifikace zahraničního vysvědčení](https://portal.gov.cz/sluzby-vs/nostrifikace-zahranicniho-vysvedceni-S1101)
 - [Olomoucký kraj: uznání zahraničního vzdělání (2026)](https://www.olkraj.cz/get-file/149164)
+- [Praha.eu: Recognition of foreign education](https://praha.eu/web/eng/w/recognition-of-foreign-education)
 - [3. LF UK: doklad o středoškolském vzdělání 2026/27](https://www.lf3.cuni.cz/3LF-1293-version1-nostrifikace_2026_2027.pdf)
 - [1. LF UK: podmínky přijímacího řízení 2026/27](https://www.lf1.cuni.cz/file/108777/ppr-2026-27-def.pdf)

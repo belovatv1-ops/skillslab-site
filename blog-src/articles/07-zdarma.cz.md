@@ -22,13 +22,13 @@ Placené jsou programy v angličtině nebo jiném cizím jazyce. Podle oficiáln
 
 - **Poplatek za přijímací řízení.** Platí se na každé škole, kam se hlásíte. Zákon ho shora omezuje: v roce 2025 byl strop 990 Kč. Například 1. LF UK pro rok 2026/27 vybírala 940 Kč.
 - **Prodloužení studia.** Pokud studujete déle než standardní doba studia plus jeden rok, škola začne účtovat poplatek za každých dalších započatých šest měsíců. Výši si stanovuje každá škola sama a není malá, takže se nevyplatí studium natahovat.
-- **Posouzení vysvědčení přímo školou**, pokud jdete touto cestou místo nostrifikace: zhruba 960–990 Kč.
+- **Posouzení vysvědčení přímo školou**, pokud jdete touto cestou místo nostrifikace: výši určuje fakulta, obvykle do 1 000 Kč.
 
 ## Náklady před přijetím
 
 | Co | Kolik |
 |---|---|
-| Nostrifikace vysvědčení | 3 000 Kč poplatek + překlad od soudního tlumočníka |
+| Nostrifikace vysvědčení | 3 000 Kč poplatek na krajském úřadě + překlad od soudního tlumočníka |
 | Certifikát z češtiny CCE | 4 600 Kč za B2, 4 900 Kč za C1 |
 | Poplatky za přihlášky | do ~1 000 Kč za každou školu |
 | Příprava: jazyk a předměty | podle formy |
@@ -56,3 +56,4 @@ Zdroje:
 - [Portal.gov.cz: Přijetí ke studiu na vysoké škole](https://portal.gov.cz/sluzby-vs/admission-to-university-S8413)
 - [ÚJOP UK: Czech Language Certificate Exam (CCE)](https://ujop.cuni.cz/en/exam/czech-language-certificate-exam)
 - [Olomoucký kraj: uznání zahraničního vzdělání (2026)](https://www.olkraj.cz/get-file/149164)
+- [Praha.eu: Recognition of foreign education](https://praha.eu/web/eng/w/recognition-of-foreign-education)
