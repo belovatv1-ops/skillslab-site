@@ -155,6 +155,11 @@ section { padding-block: clamp(64px, 9vw, 112px); }
 .lang { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); flex: none; }
 .lang a { text-decoration: none; display: inline-block;  font: 500 0.78rem var(--font-body); color: var(--muted); background: transparent; border: 0; padding: 5px 9px; border-radius: 8px; cursor: pointer; }
 .lang a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+/* Украинская версия подсвечена оранжевым (бренд: плашка orange-soft, текст orange-ink, оранжевая точка) */
+.lang a[hreflang="uk"] { background: var(--clay-soft); color: var(--clay-ink); font-weight: 600; }
+.lang a[hreflang="uk"]::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--clay); margin-right: 5px; vertical-align: 0.1em; }
+.lang a[hreflang="uk"]:hover { box-shadow: inset 0 0 0 1px var(--clay); }
+.lang a[hreflang="uk"][aria-current="page"] { box-shadow: inset 0 0 0 1px var(--clay), var(--shadow); }
 .header-actions { display: flex; gap: 8px; align-items: center; flex: none; }
 .header-actions .btn { padding: 10px 16px; font-size: 0.9rem; }
 .login { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .25s, color .25s; }
