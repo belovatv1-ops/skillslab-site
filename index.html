@@ -813,7 +813,10 @@ footer { padding-block: 40px; }
         </div>
       </div>
       <div class="card form-card">
-        <form id="lead-form" novalidate>
+        <form id="lead-form" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="lead">
+          <input type="hidden" name="lang" id="f-lang">
+          <p hidden><label>Не заполняйте это поле<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div id="form-fields" style="display: grid; gap: 16px;">
             <label for="f-name">Имя<input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться"></label>
             <fieldset class="channels">
@@ -842,7 +845,6 @@ footer { padding-block: 40px; }
             <span class="ok">✓</span>
             <strong>Спасибо!</strong>
             <p>Мы свяжемся с вами в течение дня.</p>
-            <p class="small">Черновик: форма пока не подключена, заявки никуда не отправляются.</p>
           </div>
         </form>
       </div>
@@ -928,7 +930,19 @@ document.getElementById('lead-form').addEventListener('submit', function (e) {
   if (!name || !contact) { err.textContent = 'Заполните имя и контакт, чтобы мы могли с вами связаться.'; err.hidden = false; return; }
   if (!document.getElementById('f-consent').checked) { err.textContent = 'Отметьте согласие на обработку данных, иначе мы не сможем принять заявку.'; err.hidden = false; return; }
   err.hidden = true;
-  document.getElementById('form-fields').hidden = true;
-  document.getElementById('form-done').hidden = false;
+  var form = this, btn = form.querySelector('button[type="submit"]');
+  document.getElementById('f-lang').value = document.documentElement.lang;
+  btn.disabled = true;
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('form-fields').hidden = true;
+      document.getElementById('form-done').hidden = false;
+    })
+    .catch(function () {
+      err.textContent = 'Не получилось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.';
+      err.hidden = false;
+      btn.disabled = false;
+    });
 });
 </script>
